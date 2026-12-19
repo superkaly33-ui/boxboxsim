@@ -176,6 +176,16 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
 .rk-record b{color:var(--ac2)}
 .rk-nota{margin-top:12px;color:var(--dim);font-size:13.5px}
 @media (max-width:900px){.rk{grid-template-columns:minmax(0,1fr)}}
+.notas{padding:26px 0 6px}
+.notas .caja{border:1.5px solid rgba(255,138,28,.55);border-radius:18px;background:linear-gradient(135deg,rgba(255,138,28,.12),rgba(16,27,51,.9) 55%);padding:20px clamp(16px,3vw,30px);box-shadow:0 0 28px rgba(255,138,28,.12)}
+.notas .cab{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.notas h2{font-size:clamp(20px,2.4vw,26px)}
+.notas .etq{background:var(--ac);color:#111;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.notas .fecha{color:var(--dim);font-size:14px}
+.notas ul{margin:6px 0 0;padding-left:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:6px 34px}
+.notas li{color:var(--dim);font-size:15px;line-height:1.5}
+.notas li b{color:var(--ink)}
+.notas .mas{display:inline-block;margin-top:12px;color:var(--ac2);font-weight:700;text-decoration:none;font-size:14px}
 </style>
 </head>
 <body>
@@ -192,6 +202,14 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
 </header>
 
 <main id="inicio">
+  <section class="notas" id="novedades" aria-labelledby="tit-notas">
+    <div class="wrap"><div class="caja">
+      <div class="cab"><span class="etq">New</span><h2 id="tit-notas">What's new in version <span class="ver-web">1.2.1</span></h2><span class="fecha" id="fecha-notas"></span></div>
+      <ul id="lista-notas"><li><b>Fixed:</b> the program sometimes closed when joining a session.</li><li><b>Fixed:</b> updating from inside the program now installs correctly.</li><li><b>New "Pro" Dash (pink)</b> in telemetry: relative, gear, your name in airport-board letters coloured by RPM, delta, brake bias, TC, ABS, map and colour-coded fuel.</li><li><b>Dash in its own window:</b> double-click the Dash to make it as big as you want.</li><li><b>Phone:</b> the Esc key holds Escape to leave the car, and smoother animation.</li><li><b>Standings / Relative:</b> clean text, no shadow.</li><li><b>Car setup window:</b> no longer pops up; open it from the phone (Setup app, 📋) or Alt+S.</li></ul>
+      <a class="mas" id="enlace-notas" href="https://github.com/superkaly33-ui/boxboxsim/releases/latest" target="_blank" rel="noopener">See full notes on GitHub →</a>
+    </div></div>
+  </section>
+
   <section class="hero">
     <div class="wrap">
       <div class="hero-txt">
@@ -674,6 +692,22 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
   }
   cargar();
   setInterval(cargar, 60000);
+  /* Notas del parche: se leen solas de la última Release de GitHub (la sección "## …What's new…" de sus notas) */
+  fetch("https://api.github.com/repos/superkaly33-ui/boxboxsim/releases/latest")
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      if (!d || !d.body) return;
+      const esc = t => t.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+      const partes = d.body.split(/^##\s+/m);
+      const sec = partes.find(p => /What's new/i.test(p.split("\n")[0]));
+      if (!sec) return;
+      const items = sec.split("\n").filter(l => /^\s*[-*]\s+/.test(l))
+        .map(l => esc(l.replace(/^\s*[-*]\s+/, "")).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"));
+      if (items.length) document.getElementById("lista-notas").innerHTML = items.map(i => "<li>" + i + "</li>").join("");
+      if (d.published_at) document.getElementById("fecha-notas").textContent = new Date(d.published_at).toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric"});
+    })
+    .catch(() => {});
+
 }
 </script>
 </body>
