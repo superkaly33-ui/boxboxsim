@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Box Box · Telemetría y Overlays para iRacing</title>
+<meta name="claude:search" content="Página web de presentación de un programa gratuito para Windows con telemetría, overlays e ingeniera de voz para simracing. Muestra capturas reales del programa, sus funciones, la versión Pro, la descarga y preguntas frecuentes. Estilo oscuro tipo muro de boxes con marcos naranjas brillantes.">
+<meta name="description" content="Programa gratuito para Windows: panel de telemetría, overlays en el juego, ingeniera de voz, récords de vueltas limpias y ajustes gráficos de iRacing desde un solo sitio.">
+<meta property="og:title" content="Box Box · Telemetría y Overlays para iRacing">
+<meta property="og:description" content="Panel de telemetría, overlays, ingeniera de voz y récords. Gratis para Windows.">
+<meta property="og:image" content="img/telemetria.jpg">
+<link rel="icon" href="img/favicon.png">
+<style>
+/* VOICE: el muro de boxes de un equipo, directo y con ganas de carrera.
+   IDEA: la página se comporta como la propia pantalla de telemetría del programa: cada bloque es uno de sus recuadros.
+   PICTURE: la telemetría real del programa en un marco con brillo, grande, en la primera pantalla.
+   COLOUR and TYPE: los colores del programa: azul noche, naranja de los marcos, verde de "Abrir iRacing". Bahnschrift / Segoe UI como en Windows.
+   LAYOUT: cabecera con título y descarga, captura a todo lo ancho, bandas de funciones, temas, overlays, Pro, descarga y preguntas. */
+:root{--bg:#0b1630;--bg2:#08101f;--card:#101b33;--ink:#eef2f8;--dim:#9fb0c8;--ac:#ff8a1c;--ac2:#ffb366;--ok:#34d399;--line:rgba(255,255,255,.09);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:linear-gradient(180deg,var(--bg) 0,var(--bg2) 100%) fixed;color:var(--ink);font:16px/1.6 "Bahnschrift","Segoe UI Variable","Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ac2)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:700}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.lead{color:var(--dim);font-size:17px;max-width:62ch}
+/* barra de arriba */
+.top{position:sticky;top:0;z-index:10;background:rgba(8,16,31,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;letter-spacing:.3px;margin-right:auto}
+.marca img{width:38px;height:38px;border-radius:50%;border:2px solid var(--ac)}
+.marca small{display:block;color:var(--dim);font-weight:400;font-size:12px;letter-spacing:0}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{color:var(--dim);text-decoration:none;padding:10px 9px;border-radius:10px;font-size:15px}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);background:rgba(255,255,255,.06)}
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font:inherit;font-weight:700;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.verde{background:var(--ok);color:#04130a;box-shadow:0 8px 28px rgba(52,211,153,.28)}
+.btn.naranja{background:var(--ac);color:#1d0d00;box-shadow:0 8px 28px rgba(255,138,28,.3)}
+.btn.discord{background:#5865F2;color:#fff;box-shadow:0 8px 28px rgba(88,101,242,.35)}
+[hidden]{display:none!important}
+.lang{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:40px;padding:0 12px;border-radius:10px;border:1.5px solid rgba(255,255,255,.25);color:var(--ink);font-weight:700;text-decoration:none;letter-spacing:.04em}
+.lang:hover{border-color:var(--ac);color:var(--ac)}
+.contacto{margin-top:14px;color:var(--dim);font-size:15px}
+.correo{color:var(--ac);font-weight:700}
+.btn.equis{background:#000;color:#fff;border:1.5px solid rgba(255,255,255,.28)}
+.btn.borde{background:transparent;color:var(--ink);border:1.5px solid rgba(255,255,255,.22)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.nav a:focus-visible,summary:focus-visible{outline:3px solid var(--ac2);outline-offset:3px}
+.btn.chico{min-height:44px;padding:0 16px;font-size:15px}
+/* recuadro como los del programa */
+.hud{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(0,0,0,.18) 40%,rgba(0,0,0,.35)),var(--card);border:2px solid var(--ac);border-radius:14px;box-shadow:0 0 0 4px rgba(255,138,28,.10),0 0 22px rgba(255,138,28,.22),0 14px 30px rgba(0,0,0,.4);padding:22px}
+.hud>.tit{display:block;font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#fff;margin:-8px 0 14px}
+.hud::after{content:"";position:absolute;top:14px;right:16px;width:7px;height:7px;border-radius:50%;background:var(--ac);box-shadow:0 0 8px var(--ac)}
+/* portada */
+.hero{padding:clamp(34px,5vw,70px) 0 30px}
+.hero-txt{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 48px;align-items:end;margin-bottom:34px}
+.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:700;letter-spacing:-.5px}
+.hero h1 span{display:block;font-size:.42em;font-weight:600;color:var(--ac2);letter-spacing:0;margin-top:10px}
+.hero .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.datos{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;color:var(--dim);font-size:14px}
+.datos b{color:var(--ink)}
+.pantalla{padding:10px;border-radius:18px}
+.pantalla img{border-radius:9px;width:100%;height:auto}
+.pie-foto{color:var(--dim);font-size:13px;margin-top:10px;text-align:center}
+/* bandas */
+.band{padding:clamp(44px,6vw,90px) 0}
+.band.oscura{background:rgba(0,0,0,.22);border-block:1px solid var(--line)}
+.cab{display:grid;gap:12px;margin-bottom:30px}
+/* funciones */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.f{padding:22px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.f .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,138,28,.13);color:var(--ac);margin-bottom:14px}
+.f .ico svg{width:24px;height:24px}
+.pasos.pasos-voz{margin:0 0 30px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.grid.voz-cartas{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+.frases{margin-top:10px}
+.frase{display:inline-block;margin:6px 6px 0 0;padding:5px 11px;border-radius:999px;background:rgba(255,138,28,.12);border:1px solid rgba(255,138,28,.35);color:var(--ink);font-size:14px}
+.f .nota{font-size:13.5px;margin-top:12px;color:var(--ac2)}
+.f p{color:var(--dim);margin-top:8px;font-size:15.5px}
+/* ingeniera */
+.ing{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.ing .cara{width:min(340px,80%);margin:0 auto;border-radius:50%;background:radial-gradient(circle at 50% 40%,#22335a,#101b33);border:4px solid var(--ac);box-shadow:0 0 40px rgba(255,138,28,.35)}
+.lista{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 22px}
+.lista li{position:relative;padding-left:24px;color:var(--dim);font-size:15.5px}
+.lista li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:10px;border-radius:3px;background:var(--ac)}
+.lista li b{color:var(--ink);font-weight:600}
+.radio{margin-top:22px;max-width:420px;border-radius:12px;border:1px solid var(--line)}
+/* temas */
+.temas{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px}
+.tema{flex:0 0 min(78%,620px);scroll-snap-align:start;margin:0}
+.tema img{border-radius:12px;border:1px solid var(--line)}
+.tema figcaption{color:var(--dim);font-size:14px;margin-top:8px}
+.flechas{display:flex;gap:10px;justify-content:flex-end;margin-top:-6px}
+.flechas button{width:46px;height:46px;border-radius:12px;border:1.5px solid rgba(255,255,255,.2);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+/* overlays */
+.juego{border-radius:18px;padding:clamp(16px,3vw,34px);background:radial-gradient(120% 90% at 80% 0%,#2c4a7a 0,#13233f 45%,#070d19 100%);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:start;border:1px solid var(--line)}
+.juego img{border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.juego .col{display:grid;gap:22px}
+.tit-galeria{margin:40px 0 16px;font-size:22px}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.ov{background:radial-gradient(120% 100% at 80% 0%,#22385f 0,#101c33 55%,#080e1b 100%);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.ov.pro{border-color:rgba(255,138,28,.55);box-shadow:0 0 18px rgba(255,138,28,.12)}
+.ov .vis{height:170px;display:flex;align-items:center;justify-content:center}
+.ov .vis img{max-height:170px;max-width:100%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.ov h4{margin:0;font-size:17px;display:flex;align-items:center;gap:8px}
+.ov h4 em{font-style:normal;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:#34d399;color:#04130a}
+.ov.pro h4 em{background:var(--ac);color:#1d0d00}
+.ov p{margin:0;color:var(--dim);font-size:14px;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:14px;color:var(--ink)}
+.pro-mini{display:inline-block;font-size:.45em;vertical-align:middle;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,138,28,.6);color:var(--ac2);margin-left:10px;letter-spacing:.06em}
+.teclado-img{width:100%;max-width:560px;margin:0 auto;display:block;filter:drop-shadow(0 18px 40px rgba(0,0,0,.45))}
+.movil-fotos{display:grid;gap:22px}
+.chips span.pro{border-color:rgba(255,138,28,.5);color:var(--ac2)}
+/* dos columnas foto + texto */
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px;align-items:center}
+.dos.inv{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.apilado{display:grid;gap:28px}.apilado .txt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:start}.apilado img{border-radius:12px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.4);width:100%}
+.dos img{border-radius:12px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+/* gratis y pro */
+.planes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.plan h3{font-size:26px}
+.plan .precio{color:var(--dim);margin:6px 0 16px}
+.plan.gratis{border-color:var(--ok);box-shadow:0 0 0 4px rgba(52,211,153,.08),0 0 22px rgba(52,211,153,.18)}
+.plan.gratis::after{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.plan .lista{grid-template-columns:1fr;margin-top:6px}
+.plan.gratis .lista li::before{background:var(--ok)}
+.plan .btn{margin-top:22px}
+/* descarga */
+.pasos{counter-reset:p;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin:28px 0 0;padding:0;list-style:none}
+.pasos li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 20px 66px;position:relative;color:var(--dim);font-size:15.5px}
+.pasos li::before{content:counter(p);position:absolute;left:18px;top:18px;width:34px;height:34px;border-radius:10px;background:var(--ac);color:#1d0d00;font-weight:700;display:grid;place-items:center}
+.pasos b{color:var(--ink);display:block;margin-bottom:4px}
+.descarga{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:center}
+.req{color:var(--dim);font-size:15px;display:grid;gap:6px}
+.req b{color:var(--ink)}
+.aviso{margin-top:14px;font-size:14px;color:var(--dim)}
+/* preguntas */
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 40px 18px 0;font-weight:600;font-size:17px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:26px;color:var(--ac)}
+details[open] summary::after{content:"–"}
+details p{color:var(--dim);padding:0 0 18px;max-width:75ch}
+/* pie */
+footer{padding:40px 0 50px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-between;align-items:center}
+footer .enl{display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:900px){.apilado .txt,.hero-txt,.ing,.dos,.dos.inv,.juego,.descarga{grid-template-columns:minmax(0,1fr)}.dos.inv .foto{order:-1}.nav{display:none}}
+@media (max-width:640px){.planes{grid-template-columns:minmax(0,1fr)}.top .btn{display:none}.hud{padding:18px}.pantalla{padding:6px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
+/* ranking online */
+.rk2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.rk2 h3{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.rk2 h3 small{color:var(--dim);font-size:13px;font-weight:400}
+.rk-como{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;margin-top:28px;align-items:start}
+@media (max-width:900px){.rk2,.rk-como{grid-template-columns:minmax(0,1fr)}}
+
+.rk{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:30px;align-items:start;margin-top:30px}
+.rk-tabs{display:flex;gap:8px;margin-bottom:14px}
+.rk-tabs button{font:inherit;font-weight:700;font-size:14px;padding:8px 16px;border-radius:10px;border:1.5px solid rgba(255,255,255,.22);background:transparent;color:var(--dim);cursor:pointer}
+.rk-tabs button[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:#1d0d00}
+.rk-tabla{width:100%;border-collapse:collapse;font-size:16px}
+.rk-tabla td{padding:10px 8px;border-bottom:1px solid var(--line)}
+.rk-tabla td.pos{width:52px;font-size:20px;text-align:center}
+.rk-tabla td.pts{text-align:right;font-weight:700;color:var(--ac2);font-variant-numeric:tabular-nums}
+.rk-tabla td.niv{color:var(--dim);font-size:14px;white-space:nowrap}
+.rk-tabla tr.vacio td{color:var(--dim)}
+.rk-record{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:rgba(255,138,28,.10);border:1px solid rgba(255,138,28,.35);font-weight:600}
+.rk-record b{color:var(--ac2)}
+.rk-nota{margin-top:12px;color:var(--dim);font-size:13.5px}
+@media (max-width:900px){.rk{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marca" href="#inicio"><img src="img/favicon.png" alt="" width="38" height="38"><span>Box Box<small>Telemetría y Overlays para iRacing</small></span></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#funciones">Funciones</a><a href="#ingeniera">Ingeniera</a><a href="#voz">Voz</a><a href="#overlays">Overlays</a><a href="#records">Récords</a><a href="#analizador">Telemetría</a><a href="#setup">Setup</a><a href="#ranking">Ranking</a><a href="#pro">Gratis y Pro</a><a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="lang" href="en/" hreflang="en" lang="en" title="English">EN</a>
+    <a class="btn verde chico" href="#descargar">Descargar</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-txt">
+        <div>
+          <h1>Box Box<span>Tu muro de boxes para iRacing</span></h1>
+        </div>
+        <div>
+          <p class="lead">Telemetría en directo, overlays en el juego, una ingeniera que te habla por radio y todos tus récords de vueltas limpias. Todo en un programa para Windows, gratis.</p>
+          <div class="acciones">
+            <a class="btn verde" href="#descargar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>Descargar gratis</a>
+            <a class="btn discord" href="https://discord.gg/ZvH73CzZ42">Únete al Discord</a>
+            <a class="btn equis enlace-x" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.5 22H3.4l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg>Síguenos en X</a>
+          </div>
+          <div class="datos"><span>Versión <b class="ver-web">1.2.1</b></span><span><b>Windows</b> 10 y 11</span><span><b>6 idiomas</b></span></div>
+        </div>
+      </div>
+      <div class="hud pantalla">
+        <img src="img/telemetria.jpg" alt="Panel de telemetría del programa con Standings, Relative, clima, pedales, combustible, neumáticos, dash, mapa del circuito y radio de la ingeniera" width="2880" height="1620">
+      </div>
+      <p class="pie-foto">Panel de telemetría real del programa (datos de ejemplo).</p>
+    </div>
+  </section>
+
+  <section class="band oscura" id="funciones">
+    <div class="wrap">
+      <div class="cab">
+        <h2>Todo lo que necesitas en carrera</h2>
+        <p class="lead">Se conecta solo cuando abres iRacing y empieza a trabajar sin que toques nada.</p>
+      </div>
+      <div class="grid" id="lista-funciones"></div>
+    </div>
+  </section>
+
+  <section class="band" id="ingeniera">
+    <div class="wrap ing">
+      <img class="cara" src="img/ingeniera.png" alt="La ingeniera de Box Box con sus cascos de radio" width="720" height="720">
+      <div>
+        <h2>Una ingeniera de carrera que te habla</h2>
+        <p class="lead" style="margin-top:14px">Te avisa por radio con voz natural y le puedes preguntar con el micrófono, con un botón del volante: «¿cómo voy de gasolina?», «¿hay daños?», «¿quién va delante?».</p>
+        <ul class="lista">
+          <li><b>Gasolina</b> y cuándo parar</li>
+          <li><b>Banderas</b> y penalizaciones</li>
+          <li><b>Spotter</b>: coche a la izquierda o derecha</li>
+          <li><b>Rivales</b> que entran a boxes</li>
+          <li><b>Estrategia</b>: ritmo, dónde sales si paras</li>
+          <li><b>Daños</b>, motor y neumáticos</li>
+          <li><b>Coach</b>: dónde ganas y dónde pierdes</li>
+          <li><b>Resumen</b> al acabar la carrera</li>
+        </ul>
+        <img class="radio" src="img/radio.jpg" alt="Recuadro Radio de la ingeniera con los últimos avisos" width="720" height="304">
+      </div>
+    </div>
+  </section>
+
+  <section class="band oscura" id="voz">
+    <div class="wrap">
+      <div class="cab">
+        <h2>Habla con la ingeniera: guía rápida</h2>
+        <p class="lead">Mantén pulsado tu botón del volante (o Ctrl+Alt+V), di la frase y suéltalo. Ella te contesta por radio. Esto es todo lo que le puedes pedir.</p>
+      </div>
+      <ol class="pasos pasos-voz">
+        <li><b>Elige un botón para hablar</b>En la pestaña <b style="display:inline">Ajustes</b> del programa, en «Ingeniera por voz», pulsa «Asignar botón del volante» y toca el botón que quieras.</li>
+        <li><b>Pon las teclas de los ajustes</b>Justo al lado, pulsa «Ajustes del coche por voz…» y pon las mismas teclas que tienes en iRacing (Opciones &gt; Controles).</li>
+        <li><b>Habla en carrera</b>Con iRacing en pantalla, mantén el botón, di la frase y suéltalo. Puedes hablar en español o en inglés.</li>
+      </ol>
+      <div class="grid voz-cartas">
+        <article class="f"><h3>Pregúntale</h3><div class="frases"><span class="frase">«¿Cómo voy de gasolina?»</span><span class="frase">«¿En qué posición voy?»</span><span class="frase">«¿Quién va delante?»</span><span class="frase">«¿Hay daños?»</span><span class="frase">«¿Qué tiempo hace?»</span><span class="frase">«¿Cuál es mi mejor vuelta?»</span></div></article>
+        <article class="f"><h3>Prepara la parada en boxes</h3><div class="frases"><span class="frase">«Echa 30 litros»</span><span class="frase">«Llena el depósito»</span><span class="frase">«Cambia las cuatro ruedas»</span><span class="frase">«Solo las delanteras»</span><span class="frase">«Reparación rápida»</span><span class="frase">«Borra la parada»</span></div><p class="nota">Se aplica cuando entras en boxes.</p></article>
+        <article class="f"><h3>Ajusta el coche en pista</h3><div class="frases"><span class="frase">«Baja el freno dos puntos»</span><span class="frase">«Freno hacia delante»</span><span class="frase">«Sube el ABS»</span><span class="frase">«Control de tracción menos uno»</span><span class="frase">«Mapa de motor más uno»</span></div><p class="nota">Necesita las teclas puestas en «Ajustes del coche por voz…» y iRacing delante. Hasta 10 pasos de una vez.</p></article>
+        <article class="f"><h3>Chat y teclado</h3><div class="frases"><span class="frase">«Chat buena carrera a todos»</span><span class="frase">«Abre el teclado»</span><span class="frase">«Cierra el teclado»</span><span class="frase">«Lee el mensaje de María»</span></div><p class="nota">Lo que dices después de «chat» se escribe en el chat de iRacing, traducido si hace falta.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band oscura" id="temas">
+    <div class="wrap">
+      <div class="cab">
+        <h2>Ponle tus colores</h2>
+        <p class="lead">El panel de telemetría tiene temas para todos los gustos y cada bloque se puede mostrar u ocultar con un clic derecho.</p>
+      </div>
+      <div class="temas" id="carrusel" tabindex="0" aria-label="Temas del panel de telemetría">
+        <figure class="tema"><img src="img/tema_fade.jpg" alt="Tema Fade morado, rosa, naranja y amarillo" loading="lazy" width="1920" height="1080"><figcaption>Fade · Pro</figcaption></figure>
+        <figure class="tema"><img src="img/tema_neon.jpg" alt="Tema Fantasía neón" loading="lazy" width="1920" height="1080"><figcaption>Fantasía (neón) · Pro</figcaption></figure>
+        <figure class="tema"><img src="img/tema_clasico.jpg" alt="Tema Clásico naranja" loading="lazy" width="1920" height="1080"><figcaption>Clásico</figcaption></figure>
+        <figure class="tema"><img src="img/tema_azul.jpg" alt="Tema Azul hielo" loading="lazy" width="1920" height="1080"><figcaption>Azul hielo</figcaption></figure>
+      </div>
+      <div class="flechas"><button type="button" id="ant" aria-label="Tema anterior">‹</button><button type="button" id="sig" aria-label="Tema siguiente">›</button></div>
+    </div>
+  </section>
+
+  <section class="band" id="overlays">
+    <div class="wrap">
+      <div class="cab">
+        <h2>Overlays encima del juego</h2>
+        <p class="lead">Colócalos donde quieras, cambia su tamaño con la rueda del ratón y elige qué columnas ver. Se esconden solos cuando no estás en pista.</p>
+      </div>
+      <div class="juego">
+        <div class="col">
+          <img src="img/ov_standings.png" alt="Overlay de Standings con posiciones, licencias, banderas, neumáticos, iRating y tiempos" loading="lazy" width="1908" height="476">
+          <img src="img/ovx_duelo.png" alt="Overlay de Duelo con la distancia al coche de delante y al de detrás" loading="lazy" width="1190" height="248" style="box-shadow:none">
+        </div>
+        <div class="col">
+          <img src="img/ov_relative.png" alt="Overlay Relative con los coches de delante y detrás" loading="lazy" width="1408" height="340">
+          <img src="img/ov_pedales.png" alt="Overlay de pedales, marcha y volante" loading="lazy" width="988" height="324">
+        </div>
+      </div>
+      <h3 class="tit-galeria">Todos los overlays</h3>
+      <div class="galeria" id="galeria"></div>
+    </div>
+  </section>
+
+  <section class="band oscura" id="records">
+    <div class="wrap apilado">
+      <div class="txt">
+        <div>
+          <h2>Tu récord en cada pista, con cada coche</h2>
+          <p class="lead" style="margin-top:14px">Cada circuito guarda tus mejores vueltas por coche, en clasificación, carrera y práctica, con tu podio de récords y todas tus sesiones con la temperatura y el clima.</p>
+        </div>
+        <ul class="lista" style="grid-template-columns:1fr;margin-top:6px">
+          <li>Solo cuentan las vueltas limpias, sin incidentes ni boxes</li>
+          <li>Biblioteca de circuitos y coches con tus propias fotos</li>
+          <li>Analizador de vueltas para comparar sesiones</li>
+        </ul>
+      </div>
+      <img src="img/records.jpg" alt="Pestaña Circuitos con el récord en Mount Panorama con el Acura NSX GT3 EVO 22" loading="lazy" width="3200" height="1900">
+      <p class="pie-foto" style="margin-top:-14px">Récords reales en Mount Panorama.</p>
+    </div>
+  </section>
+
+  <section class="band" id="analizador">
+    <div class="wrap apilado">
+      <div class="txt">
+        <div>
+          <h2>Analizador de vueltas: compara y mira tu telemetría</h2>
+          <p class="lead" style="margin-top:14px">Marca hasta 6 vueltas y compáralas sector a sector contra tu vuelta ideal. En la pestaña Telemetría ves la velocidad de cada vuelta a lo largo del circuito, con el acelerador y el freno, para saber dónde ganas y dónde pierdes tiempo.</p>
+        </div>
+        <ul class="lista" style="grid-template-columns:1fr;margin-top:6px">
+          <li>Vuelta ideal con tus mejores sectores de todas las sesiones</li>
+          <li>Velocidad, acelerador y freno de cada vuelta</li>
+          <li>Tabla por tramos con el mejor sector en morado</li>
+          <li>Función de la versión Pro (prueba gratis de 2 días en Discord)</li>
+        </ul>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr;gap:28px">
+        <figure style="margin:0">
+          <div class="hud pantalla"><img src="img/analizador_acura.jpg" alt="Pestaña Coches con el Acura NSX GT3 EVO 22: récords en Mount Panorama y Analizador de Vueltas comparando seis vueltas" loading="lazy" width="1590" height="1252"></div>
+          <figcaption class="pie-foto">Captura real: Acura NSX GT3 EVO 22 en Mount Panorama, récord 2:08.715 y seis vueltas comparadas.</figcaption>
+        </figure>
+        <figure style="margin:0">
+          <img src="img/telemetria_vuelta.jpg" alt="Telemetría de velocidad, acelerador y freno del Mercedes-AMG GT3 en Mount Panorama" loading="lazy" width="1950" height="932">
+          <figcaption class="pie-foto">Telemetría de dos vueltas con el Mercedes-AMG GT3 en Mount Panorama.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band oscura">
+    <div class="wrap apilado">
+      <div class="txt">
+        <div>
+          <h2>Los gráficos de iRacing, sin abrir el juego</h2>
+          <p class="lead" style="margin-top:14px">Más de 140 ajustes explicados uno a uno, con lo que gasta cada uno de FPS. Haz un test de rendimiento mientras conduces y el programa te recomienda los ajustes para tu tarjeta gráfica y tu monitor.</p>
+        </div>
+        <ul class="lista" style="grid-template-columns:1fr;margin-top:6px">
+          <li>Perfiles rápidos: Rendimiento, Equilibrado y Calidad</li>
+          <li>Copia de seguridad automática y botón para volver atrás</li>
+          <li>Exporta e importa tus ajustes para compartirlos</li>
+        </ul>
+      </div>
+      <img src="img/graficos.jpg" alt="Pestaña Gráficos iRacing del launcher" loading="lazy" width="3200" height="1304">
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap apilado">
+      <div class="txt">
+        <div>
+          <h2>A tu gusto, aviso por aviso</h2>
+          <p class="lead" style="margin-top:14px">Enciende solo los avisos de la ingeniera que quieras, asigna un botón del volante para hablarle y elige voz, idioma, micrófono y salida de audio.</p>
+        </div>
+        <ul class="lista" style="grid-template-columns:1fr;margin-top:6px">
+          <li>Modo oscuro o claro y varios estilos de ventana</li>
+          <li>Unidades: km/h o mph, °C o °F</li>
+          <li>Los overlays se mueven todos a la vez con Ctrl+Alt+M</li>
+          <li>Récords solo con vueltas limpias, sin incidentes ni boxes</li>
+        </ul>
+      </div>
+      <img src="img/ajustes.jpg" alt="Pestaña Ajustes del launcher con los avisos de la ingeniera" loading="lazy" width="3200" height="1694">
+    </div>
+  </section>
+
+  <section class="band oscura" id="teclado">
+    <div class="wrap dos">
+      <div>
+        <h2>Teclado del chat con traductor<span class="pro-mini">PRO</span></h2>
+        <p class="lead" style="margin-top:14px">Escribe en el chat de iRacing desde el cockpit, sin teclado físico. Encima tiene la pantalla de un móvil: el chat de los demás pilotos traducido a tu idioma y un dock con apps.</p>
+        <ul class="lista" style="grid-template-columns:1fr;margin-top:18px">
+          <li><b>Traduce el chat</b> de carrera y el de después de la carrera al español o al inglés (y a otros 4 idiomas), también la jerga: gg, ty, sry…</li>
+          <li><b>Escribe en español y se envía en inglés</b>; con un toque se envía tal cual</li>
+          <li><b>Mensajes rápidos</b> con un clic y <b>por voz</b>: dicta tu mensaje o envíalo con un botón del volante</li>
+          <li><b>Apps en el dock</b>: Clima de la pista, Noticias de F1, Música (tu Spotify), Ranking de puntos, Discord de Box Box (quién está conectado y en qué canal de voz) y Cámara para hacer capturas del juego sin que salga el móvil</li>
+          <li><b>Notificaciones</b> de banderas, incidentes, nuevo récord e iRating estimado al acabar</li>
+          <li><b>No molesta</b>: mientras escribes o lees no sale nada encima, y en pista los avisos esperan a una recta</li>
+          <li><b>Móvil plegable</b>: sale cerrado, enseñando la parte de atrás, y se abre en dos con el teclado · pantalla de bloqueo y fondo de pantalla</li>
+          <li><b>Gíralo</b> con el botón de la derecha: de lado se ve solo la pantalla, sin teclado · y <b>estíralo</b> arrastrando la rayita para que quepan más mensajes</li>
+          <li>Se abre con la <b>rueda del ratón</b>, con Ctrl+Alt+K o con un botón del volante · <b>privados</b> a un piloto: /12 y tu mensaje</li>
+        </ul>
+      </div>
+      <div class="movil-fotos">
+        <figure style="margin:0"><img class="teclado-img" src="img/movil_vertical.png" alt="Móvil en vertical con el teclado: mensajes de otros pilotos traducidos al español y el dock de apps" loading="lazy" width="1280" height="1348"><figcaption class="pie-foto">En vertical, con el teclado.</figcaption></figure>
+        <figure style="margin:0"><img class="teclado-img" src="img/movil_horizontal.png" alt="Móvil girado de lado: solo la pantalla con el chat traducido, sin teclado" loading="lazy" width="1280" height="688"><figcaption class="pie-foto">Girado de lado: solo la pantalla. Mensajes de prueba.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="setup">
+    <div class="wrap dos">
+      <div>
+        <h2>Ventana del setup del coche</h2>
+        <p class="lead" style="margin-top:14px">Carga un setup en el garaje de iRacing, tuyo o comprado, y el programa te lo explica: una silueta de coche que vale para F1, F4 o GT3 con los valores al lado de cada rueda, y lo que hace ese setup en palabras.</p>
+        <ul class="lista" style="grid-template-columns:1fr;margin-top:18px"><li><b>Valores en cada rueda</b>: presión, caída, altura, convergencia y muelles</li><li><b>Explicación en palabras</b>: rake, reparto de frenada, caída, presiones, diferencial…</li><li><b>¿Rápido en recta?</b> Te lo dice en verde, amarillo o rojo, y lo compara con tu setup anterior del mismo coche</li><li>Se abre sola al cargar un setup y con <b>Alt + S</b>; se esconde al salir a pista</li><li><b>La ingeniera prepara tu parada por voz</b>: «echa 30 litros y cambia las cuatro»</li></ul>
+      </div>
+      <figure style="margin:0">
+        <div class="hud pantalla"><img src="img/setup_coche.jpg" alt="Ventana Setup del coche con la silueta de un coche, los valores de cada rueda y la explicación del setup" loading="lazy" width="980" height="580"></div>
+        <figcaption class="pie-foto">Ejemplo con un setup de prueba. Con el tuyo salen tus valores.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band oscura" id="ranking">
+    <div class="wrap">
+      <div class="cab">
+        <h2>Ranking de pilotos</h2>
+        <p class="lead" style="margin-top:14px">Gana puntos corriendo limpio en carreras online de iRacing y completa los retos que cambian los lunes, miércoles y sábados. ¿Quién tiene más puntos?</p>
+      </div>
+      <div class="hud" style="margin-top:30px">
+        <span class="tit">Ranking online</span>
+        <p class="rk-record" id="rk-record">👑 Récord de puntos en una semana: …</p>
+        <div class="rk2">
+          <div>
+            <h3>Esta semana <small>Los 5 primeros · empieza de cero cada lunes</small></h3>
+            <table class="rk-tabla"><tbody id="rk-semana"><tr class="vacio"><td colspan="4">Cargando el ranking…</td></tr></tbody></table>
+          </div>
+          <div>
+            <h3>👑 Total de siempre <small>Los 20 primeros · no se borra nunca</small></h3>
+            <table class="rk-tabla"><tbody id="rk-total"><tr class="vacio"><td colspan="4">Cargando el ranking…</td></tr></tbody></table>
+          </div>
+        </div>
+        <p class="rk-nota">El ranking total no se borra nunca: el 👑 sigue siéndolo hasta que alguien le supere. El semanal empieza de cero cada lunes.</p>
+      </div>
+      <div class="rk-como">
+        <div>
+          <h3>Cómo se ganan puntos</h3>
+          <ul class="lista" style="grid-template-columns:1fr;margin-top:14px"><li><b>Terminar</b> una carrera: 20 (corta) o 40 (larga, 40 min o más)</li><li><b>Carrera limpia (0x)</b>: 30 o 60</li><li><b>Ganar</b> 100, <b>podio</b> 50, <b>top 5</b> 25</li><li><b>Cada puesto ganado</b>: 5 · <b>cada punto de iRating</b>: 1</li><li><b>Cada vuelta limpia</b>: 2</li><li><b>Retos</b>: de 90 a 300 puntos extra</li></ul>
+        </div>
+        <p class="aviso">Solo cuentan las carreras online contra pilotos reales (no contra la IA). Para salir, marca «Salir en el ranking online» en la pestaña Retos del programa.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="pro">
+    <div class="wrap">
+      <div class="cab">
+        <h2>Gratis de verdad, con un extra Pro</h2>
+        <p class="lead">Casi todo es gratis y para siempre. La licencia Pro desbloquea las herramientas avanzadas con una sola clave.</p>
+      </div>
+      <div class="planes">
+        <div class="hud plan gratis">
+          <span class="tit">Gratis</span>
+          <h3>Box Box</h3>
+          <p class="precio">0 €, sin anuncios</p>
+          <ul class="lista">
+            <li>Panel de telemetría completo</li>
+            <li>Standings, Relative, clima, combustible, duelo, pedales y FPS en el juego</li>
+            <li>Ingeniera de voz con todos sus avisos</li>
+            <li>Récords, historial, progreso y licencias</li>
+            <li>Gráficos de iRacing, Mis skins y calentamiento</li>
+          </ul>
+          <a class="btn verde" href="#descargar">Descargar gratis</a>
+        </div>
+        <div class="hud plan">
+          <span class="tit">Pro</span>
+          <h3>Licencia Pro</h3>
+          <p class="precio">Una clave para tu PC, desbloquea todo</p>
+          <ul class="lista" id="lista-pro"></ul>
+          <a class="btn naranja" href="https://discord.gg/ZvH73CzZ42">Pide tu clave en Discord</a>
+          <p class="contacto">Pagos y dudas: <a class="correo" href="#">escríbeme por correo</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band oscura" id="descargar">
+    <div class="wrap">
+      <div class="descarga">
+        <div>
+          <h2>Descárgalo y sal a pista</h2>
+          <p class="lead" style="margin-top:14px">Un solo instalador. Ábrelo, elige tu idioma y arranca iRacing: el programa hace el resto.</p>
+        </div>
+        <div class="hud">
+          <span class="tit">Descarga</span>
+          <a class="btn verde" id="boton-descarga" href="#descargar" style="width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg><span id="texto-descarga">Descargar Box Box <span class="ver-web">1.2.1</span></span></a>
+          <div class="req" style="margin-top:16px">
+            <span><b>Sistema:</b> Windows 10 u 11 (64 bits)</span>
+            <span><b>Necesitas:</b> iRacing instalado</span>
+            <span><b>Precio:</b> gratis</span>
+          </div>
+        </div>
+      </div>
+      <ol class="pasos">
+        <li><b>Descarga el instalador</b>Pulsa el botón verde de arriba.</li>
+        <li><b>Ábrelo</b>Si Windows muestra un aviso azul, pulsa «Más información» y luego «Ejecutar de todas formas».</li>
+        <li><b>Elige idioma y tema</b>El asistente de inicio te lo pregunta la primera vez.</li>
+        <li><b>Abre iRacing</b>El programa se conecta solo y empieza a grabar tus vueltas.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="preguntas">
+    <div class="wrap">
+      <div class="cab"><h2>Preguntas frecuentes</h2></div>
+      <div id="faq"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <b style="color:var(--ink)">Box Box</b> · Telemetría y Overlays para iRacing<br>
+      Programa independiente, sin relación con iRacing.com Motorsport Simulations. iRacing es una marca de su propietario.<br>
+      Contacto y pagos: <a class="correo" href="#">escríbeme por correo</a>
+    </div>
+    <div class="enl">
+      <a class="btn discord chico" href="https://discord.gg/ZvH73CzZ42">Discord</a>
+      <a class="btn equis chico enlace-x" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.5 22H3.4l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg>X</a>
+      <a class="btn naranja chico" href="https://www.paypal.com/donate/?business=src_005%40hotmail.com&amp;no_recurring=0&amp;currency_code=EUR&amp;item_name=Cafe">Invítame a un café</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  /* Enlace de descarga: pon aquí la dirección del .exe el día que se publique (por ejemplo la de GitHub Releases). */
+  const ENLACE_DESCARGA = "https://github.com/superkaly33-ui/boxboxsim/releases/latest/download/BoxBox_Setup.exe";
+  /* Tu canal de X (Twitter): pon aquí la dirección. Vacío = el botón pone "pronto" y no lleva a ningún sitio. */
+  const ENLACE_X = "https://x.com/SuperkalyPw";
+  /* Correo de contacto: se monta aquí para que los robots de spam no lo lean tan fácil. */
+  const CORREO = ["superkaly33", "gmail.com"].join("@");
+  document.querySelectorAll(".correo").forEach(a => { a.href = "mailto:" + CORREO; a.textContent = CORREO; });
+  document.querySelectorAll(".enlace-x").forEach(a => {
+    if (ENLACE_X) { a.href = ENLACE_X; a.target = "_blank"; a.rel = "noopener"; }
+    else { a.removeAttribute("href"); a.title = "Muy pronto"; a.style.cursor = "default"; a.lastChild.textContent += " · pronto"; }
+  });
+
+  const ico = {
+    panel: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/>',
+    capas: '<path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="m2 13 10 5 10-5"/>',
+    voz: '<path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="13" width="5" height="7" rx="2"/><rect x="17" y="13" width="5" height="7" rx="2"/>',
+    copa: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 6h3a3 3 0 0 1-3 4M7 6H4a3 3 0 0 0 3 4"/>',
+    pantalla: '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+    gota: '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11Z"/>',
+    mando: '<path d="M6 9h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5 2l-2-2H9l-2 2a3 3 0 0 1-5-2v-2a4 4 0 0 1 4-4Z"/><path d="M8 12v3M6.5 13.5h3"/>',
+    chat: '<path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4Z"/>',
+    pincel: '<path d="M14 4l6 6-9 9H5v-6l9-9Z"/>',
+    corazon: '<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11Z"/>',
+    idioma: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    escudo: '<path d="M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6l-8-3Z"/>',
+    movil: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/>',
+    llave: '<path d="M14.5 6.5a4 4 0 0 0 5 5L21 13l-8 8-3-3 6-6-1.5-1.5a4 4 0 0 1-5-5l2.5 2.5 2-2-2.5-2.5a4 4 0 0 1 4 1Z"/>',
+    bandera: '<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>'
+  };
+  const funciones = [
+    ["panel", "Panel de telemetría", "Standings, Relative, clima, combustible, duelo, pedales, neumáticos, dash, fuerza G, delta y mapa del circuito en una sola pantalla, ideal para un segundo monitor."],
+    ["capas", "Overlays en el juego", "Las tablas, el clima, el combustible, los pedales y el contador de FPS encima de iRacing, del tamaño y en el sitio que quieras."],
+    ["voz", "Ingeniera de voz", "Avisos por radio y respuestas a tus preguntas con el micrófono, en tu idioma. Pídele la gasolina y las ruedas de la próxima parada y te las deja puestas."],
+    ["movil", "Móvil con chat traducido", "El chat de los demás pilotos traducido a tu idioma y un móvil con apps: clima, noticias, música, ranking, Discord y cámara. Plegable, se gira y se estira."],
+    ["llave", "Setup explicado", "Al cargar un setup ves la silueta del coche con todos sus ajustes explicados y si es más rápido o más lento en recta que el anterior."],
+    ["bandera", "Retos y ranking", "Retos que cambian los lunes, miércoles y sábados para carreras cortas y largas, puntos, niveles y ranking online semanal y total."],
+    ["copa", "Récords de vueltas limpias", "Tu mejor vuelta en cada circuito y con cada coche, vuelta ideal y aviso con celebración cuando bates un récord."],
+    ["pantalla", "Gráficos de iRacing", "Cambia los gráficos desde el launcher con todo explicado, haz un test de FPS y recibe ajustes recomendados."],
+    ["pincel", "Mis skins", "Todas tus pinturas de iRacing en una galería, listas para verlas en grande o guardarlas como imagen."],
+    ["mando", "Volante y pedales", "Detecta tu volante solo, guarda perfiles y te enseña los pedales incluso sin iRacing abierto."],
+    ["chat", "Chat y música", "Chat de Twitch o YouTube y la canción de Spotify en el panel, perfecto para hacer directos."],
+    ["corazon", "Pulsaciones", "Con un reloj y Pulsoid ves tus pulsaciones junto a los FPS mientras corres."],
+    ["gota", "Calentamiento", "Minijuegos con tu volante para entrar en calor mientras esperas a que empiece la carrera."],
+    ["idioma", "Seis idiomas", "Español, English, Italiano, Français, Deutsch y Português."],
+    ["escudo", "Tus datos en tu PC", "Tiempos, mapas y ajustes se guardan en tu ordenador, con copia de seguridad automática."]
+  ];
+  const svg = k => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ico[k] + '</svg>';
+  document.getElementById("lista-funciones").innerHTML = funciones.map(([i, t, d]) =>
+    '<article class="f"><div class="ico">' + svg(i) + '</div><h3>' + t + '</h3><p>' + d + '</p></article>').join("");
+
+  const overlays = [
+    ["Standings", "ov_standings.png", 0, "Toda la carrera: posición, licencia, bandera, neumáticos, iRating y tiempos."],
+    ["Relative", "ov_relative.png", 0, "Los coches de delante y de detrás con la distancia en segundos."],
+    ["Duelo", "ovx_duelo.png", 0, "Cuánto te sacan o les sacas al de delante y al de detrás."],
+    ["Clima", "ovx_clima.png", 0, "Temperatura de pista y aire, humedad, lluvia y viento."],
+    ["Combustible", "ovx_combustible.png", 0, "Calculadora de gasolina: cuánto gastas y cuánto repostar."],
+    ["Pedales y volante", "ov_pedales.png", 0, "Acelerador, freno, marcha y giro del volante en directo. <b>El volante es personalizable</b>: pon el tuyo con los mods disponibles en Discord."],
+    ["FPS", "ovx_fps.png", 0, "FPS, CPU y RAM en una barra pequeña."],
+    ["Chat", "ovx_chat.png", 0, "El chat de Twitch o YouTube encima del juego."],
+    ["Radio", "ovx_radio.png", 0, "Los avisos de la ingeniera escritos en pantalla."],
+    ["Logo de récord", "ovx_logo.png", 0, "La ingeniera en una esquina, que celebra cuando bates tu récord."],
+    ["Radar · Spotter", "ovx_radar.png", 1, "Los coches que tienes alrededor, con aviso cuando hay alguien al lado."],
+    ["Traza de delta", "ovx_traza.png", 1, "Una gráfica de cómo vas contra tu mejor vuelta a lo largo de la pista."],
+    ["Tiempos por sector", "ovx_sectores.png", 1, "Cada sector en color: tu mejor, mejoras o más lento."],
+    ["Vuelta proyectada", "ovx_proyectada.png", 1, "El tiempo con el que vas a cerrar la vuelta si sigues así."],
+    ["Mapa de pista", "ovx_mapa.png", 1, "Todos los coches sobre el circuito, por colores."]
+  ];
+  document.getElementById("galeria").innerHTML = overlays.map(([n, img, pro, d]) =>
+    '<article class="ov' + (pro ? ' pro' : '') + '"><div class="vis"><img src="img/' + img + '" alt="Overlay ' + n + '" loading="lazy"></div><h4>' + n + '<em>' + (pro ? 'PRO' : 'GRATIS') + '</em></h4><p>' + d + '</p></article>').join("");
+
+  const pro = ["Radar de coches alrededor", "Traza de delta contra tu mejor vuelta", "Tiempos por sector", "Vuelta proyectada", "Mapa de pista con todos los coches", "Analizador de vueltas", "Teclado del chat con traductor", "Temas Todo rojo, Fantasía y Fade"];
+  document.getElementById("lista-pro").innerHTML = pro.map(x => "<li>" + x + "</li>").join("");
+
+  const faq = [
+    ["¿Es gratis?", "Sí. El programa completo es gratis y sin anuncios. Solo las herramientas avanzadas marcadas como Pro necesitan una clave."],
+    ["¿Es seguro usarlo con iRacing?", "El programa solo lee la telemetría que iRacing ofrece a los programas externos, la misma que usan otras aplicaciones de overlays. No toca los archivos del juego, salvo los ajustes gráficos cuando tú decides guardarlos con iRacing cerrado, y siempre guarda una copia para volver atrás."],
+    ["Windows me sale un aviso al abrirlo, ¿qué hago?", "Es normal en programas nuevos que no son de una gran empresa. Pulsa «Más información» y después «Ejecutar de todas formas»."],
+    ["¿Cómo consigo la licencia Pro?", "Entra en el Discord y pídela. Hay prueba gratis de 2 días. La clave va ligada a tu PC y desbloquea todas las funciones Pro a la vez."],
+    ["¿Dónde se guardan mis tiempos?", "En tu propio ordenador. Puedes exportarlos, importarlos y el programa hace copias de seguridad automáticas."],
+    ["¿Funciona con mi volante?", "Sí, detecta el volante y los pedales solo, sin calibrar nada. Si quieres, puedes guardar perfiles de tu volante con una nota."]
+  ];
+  document.getElementById("faq").innerHTML = faq.map(([q, a]) => "<details><summary>" + q + "</summary><p>" + a + "</p></details>").join("");
+
+  const boton = document.getElementById("boton-descarga");
+  if (ENLACE_DESCARGA) {
+    boton.href = ENLACE_DESCARGA;
+    /* La versión se lee sola de la última Release de GitHub: al publicar una nueva, la web se pone al día sin tocarla */
+    fetch("https://api.github.com/repos/superkaly33-ui/boxboxsim/releases/latest")
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { const v = d && String(d.tag_name || "").replace(/^v/i, ""); if (v) document.querySelectorAll(".ver-web").forEach(e => e.textContent = v); })
+      .catch(() => {});
+  } else {
+    document.getElementById("texto-descarga").textContent = "Disponible el 19 de diciembre";
+    boton.removeAttribute("href");
+    boton.setAttribute("aria-disabled", "true");
+    boton.style.opacity = ".75";
+    boton.style.cursor = "default";
+  }
+
+  const car = document.getElementById("carrusel");
+  const paso = dir => { const f = car.querySelector(".tema"); car.scrollBy({left: dir * (f.offsetWidth + 18), behavior: "smooth"}); };
+  document.getElementById("ant").addEventListener("click", () => paso(-1));
+  document.getElementById("sig").addEventListener("click", () => paso(1));
+  car.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { e.preventDefault(); paso(-1); } if (e.key === "ArrowRight") { e.preventDefault(); paso(1); } });
+}
+/* Ranking online: lo lee del servidor de Cloudflare (el mismo que usa el programa) y se actualiza cada minuto */
+{
+  const URL_RANKING = "https://ranking.boxboxsim.workers.dev";
+  const T = {"libre": "Libre: ¡sé el primero!", "nivel": "Nivel", "pts": "pts", "record": "👑 Récord de puntos en una semana:", "nadie": "nadie todavía. ¡Puede ser tuyo!", "siempre": "Se queda hasta que alguien lo supere.", "error": "No se pudo cargar el ranking. Prueba en un rato."};
+  let datos = null;
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+  const semanaISO = () => { const d = new Date(); const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+    const dia = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - dia); const y = t.getUTCFullYear();
+    const w = Math.ceil(((t - Date.UTC(y, 0, 1)) / 864e5 + 1) / 7); return y + "-W" + String(w).padStart(2, "0"); };
+  const rec = document.getElementById("rk-record");
+  const tablas = {semana: [document.getElementById("rk-semana"), 5], total: [document.getElementById("rk-total"), 20]};
+  function pintarTabla(vista) {
+    const [cuerpo, tope] = tablas[vista];
+    const lista = (datos[vista] || []).slice(0, tope);
+    const med = k => k === 0 && vista === "total" ? "👑" : (["🥇", "🥈", "🥉"][k] || (k + 1) + ".");
+    if (!lista.length) {
+      cuerpo.innerHTML = [0, 1, 2, 3, 4].map(k => `<tr class="vacio"><td class="pos">${med(k)}</td><td>${k ? "—" : T.libre}</td><td class="niv"></td><td class="pts">0</td></tr>`).join("");
+      return;
+    }
+    cuerpo.innerHTML = lista.map((x, k) => `<tr><td class="pos">${med(k)}</td><td>${esc(x.nombre)}</td><td class="niv">${T.nivel} ${esc(x.nivel)}</td><td class="pts">${esc(x.puntos)}</td></tr>`).join("");
+  }
+  function pintar() {
+    if (!datos) return;
+    const r = datos.record;
+    rec.innerHTML = r && r.ps ? `${T.record} <b>${esc(r.n)}</b> · ${esc(r.ps)} ${T.pts} (${esc(r.s)}). ${T.siempre}` : `${T.record} ${T.nadie}`;
+    pintarTabla("semana");
+    pintarTabla("total");
+  }
+  async function cargar() {
+    try { const r = await fetch(URL_RANKING + "/ranking?semana=" + semanaISO(), {cache: "no-store"}); datos = await r.json(); pintar(); }
+    catch (e) { if (!datos) Object.values(tablas).forEach(([c]) => c.innerHTML = `<tr class="vacio"><td colspan="4">${T.error}</td></tr>`); }
+  }
+  cargar();
+  setInterval(cargar, 60000);
+}
+</script>
+</body>
+</html>
