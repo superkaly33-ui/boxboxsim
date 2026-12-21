@@ -585,6 +585,7 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
   const funciones = [
     ["panel", "Telemetry dashboard", "Standings, Relative, weather, fuel, duel, pedals, tyres, dash, G-force, delta and track map on one screen, perfect for a second monitor."],
     ["capas", "In-game overlays", "Tables, weather, fuel, pedals and the FPS counter on top of iRacing, at the size and position you want."],
+    ["pantalla", "Gran Turismo style · Pro", "A Gran Turismo–like HUD: position, standings with flags, track map with arrows, red digital panel, needle gauges and relative. Every piece moves separately."],
     ["voz", "Voice engineer", "Radio calls and answers to your questions through the microphone, in your language. Ask her for fuel and tyres for the next stop and she sets them for you."],
     ["movil", "Phone with translated chat", "Other drivers' chat translated into your language and a phone with apps: weather, news, music, ranking, Discord and camera. Foldable, it rotates and stretches."],
     ["llave", "Setup explained", "When you load a setup you see the car's silhouette with every setting explained and whether it's faster or slower on straights than the previous one."],
@@ -596,6 +597,7 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
     ["chat", "Chat and music", "Twitch or YouTube chat and your Spotify song on the dashboard, perfect for streaming."],
     ["corazon", "Heart rate", "With a watch and Pulsoid you see your heart rate next to your FPS while you race."],
     ["gota", "Warm-up", "Mini-games with your wheel to warm up while you wait for the race to start."],
+    ["escudo", "Licence office", "Your licences for each category as ID cards: class, Safety Rating, iRating and verified stamp, in an office with shelves."],
     ["idioma", "Six languages", "Español, English, Italiano, Français, Deutsch and Português."],
     ["escudo", "Your data on your PC", "Lap times, maps and settings are saved on your computer, with automatic backups."]
   ];
@@ -623,7 +625,7 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
   document.getElementById("galeria").innerHTML = overlays.map(([n, img, pro, d]) =>
     '<article class="ov' + (pro ? ' pro' : '') + '"><div class="vis"><img src="../img/' + img + '" alt="Overlay ' + n + '" loading="lazy"></div><h4>' + n + '<em>' + (pro ? 'PRO' : 'FREE') + '</em></h4><p>' + d + '</p></article>').join("");
 
-  const pro = ["Radar of the cars around you", "Delta trace against your best lap", "Sector times", "Projected lap", "Track map with every car", "Lap analyser", "Chat keyboard with translator", "All Red, Fantasy and Fade themes"];
+  const pro = ["Radar of the cars around you", "Delta trace against your best lap", "Sector times", "Projected lap", "Track map with every car", "Lap analyser", "Gran Turismo style (GT-like HUD)", "Chat keyboard with translator", "All Red, Fantasy and Fade themes"];
   document.getElementById("lista-pro").innerHTML = pro.map(x => "<li>" + x + "</li>").join("");
 
   const faq = [
