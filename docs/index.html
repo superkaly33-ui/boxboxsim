@@ -585,6 +585,7 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
   const funciones = [
     ["panel", "Panel de telemetría", "Standings, Relative, clima, combustible, duelo, pedales, neumáticos, dash, fuerza G, delta y mapa del circuito en una sola pantalla, ideal para un segundo monitor."],
     ["capas", "Overlays en el juego", "Las tablas, el clima, el combustible, los pedales y el contador de FPS encima de iRacing, del tamaño y en el sitio que quieras."],
+    ["pantalla", "Estilo Gran Turismo · Pro", "Un HUD con el aspecto de Gran Turismo: posición, clasificación con banderas, mapa con triangulitos, panel rojo digital, relojes de aguja y relative. Cada pieza se mueve por separado."],
     ["voz", "Ingeniera de voz", "Avisos por radio y respuestas a tus preguntas con el micrófono, en tu idioma. Pídele la gasolina y las ruedas de la próxima parada y te las deja puestas."],
     ["movil", "Móvil con chat traducido", "El chat de los demás pilotos traducido a tu idioma y un móvil con apps: clima, noticias, música, ranking, Discord y cámara. Plegable, se gira y se estira."],
     ["llave", "Setup explicado", "Al cargar un setup ves la silueta del coche con todos sus ajustes explicados y si es más rápido o más lento en recta que el anterior."],
@@ -596,6 +597,7 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
     ["chat", "Chat y música", "Chat de Twitch o YouTube y la canción de Spotify en el panel, perfecto para hacer directos."],
     ["corazon", "Pulsaciones", "Con un reloj y Pulsoid ves tus pulsaciones junto a los FPS mientras corres."],
     ["gota", "Calentamiento", "Minijuegos con tu volante para entrar en calor mientras esperas a que empiece la carrera."],
+    ["escudo", "Oficina de licencias", "Tus licencias de cada categoría como carnés tipo tarjeta: clase, Safety Rating, iRating y sello de verificada, en una oficina con estanterías."],
     ["idioma", "Seis idiomas", "Español, English, Italiano, Français, Deutsch y Português."],
     ["escudo", "Tus datos en tu PC", "Tiempos, mapas y ajustes se guardan en tu ordenador, con copia de seguridad automática."]
   ];
@@ -623,7 +625,7 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
   document.getElementById("galeria").innerHTML = overlays.map(([n, img, pro, d]) =>
     '<article class="ov' + (pro ? ' pro' : '') + '"><div class="vis"><img src="img/' + img + '" alt="Overlay ' + n + '" loading="lazy"></div><h4>' + n + '<em>' + (pro ? 'PRO' : 'GRATIS') + '</em></h4><p>' + d + '</p></article>').join("");
 
-  const pro = ["Radar de coches alrededor", "Traza de delta contra tu mejor vuelta", "Tiempos por sector", "Vuelta proyectada", "Mapa de pista con todos los coches", "Analizador de vueltas", "Teclado del chat con traductor", "Temas Todo rojo, Fantasía y Fade"];
+  const pro = ["Radar de coches alrededor", "Traza de delta contra tu mejor vuelta", "Tiempos por sector", "Vuelta proyectada", "Mapa de pista con todos los coches", "Analizador de vueltas", "Estilo Gran Turismo (HUD tipo GT)", "Teclado del chat con traductor", "Temas Todo rojo, Fantasía y Fade"];
   document.getElementById("lista-pro").innerHTML = pro.map(x => "<li>" + x + "</li>").join("");
 
   const faq = [
