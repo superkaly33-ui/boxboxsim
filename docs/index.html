@@ -204,8 +204,8 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
 <main id="inicio">
   <section class="notas" id="novedades" aria-labelledby="tit-notas">
     <div class="wrap"><div class="caja">
-      <div class="cab"><span class="etq">Nuevo</span><h2 id="tit-notas">Novedades de la versión <span class="ver-web">1.2.1</span></h2><span class="fecha" id="fecha-notas"></span></div>
-      <ul id="lista-notas"><li><b>Arreglado:</b> el programa a veces se cerraba al entrar en una sesión.</li><li><b>Arreglado:</b> actualizar desde el propio programa ahora instala bien.</li><li><b>Nuevo Dash «Pro» (rosa)</b> en la telemetría: relativo, marcha, tu nombre estilo aeropuerto con el color de las RPM, delta, freno, TC, ABS, mapa y combustible por colores.</li><li><b>Dash en su propia ventana:</b> doble clic sobre el Dash para ponerlo tan grande como quieras.</li><li><b>Móvil:</b> la tecla Esc mantiene Escape pulsado para salir del coche, y animación más fluida.</li><li><b>Standings / Relative:</b> letras limpias, sin sombra.</li><li><b>Setup del coche:</b> ya no sale sola; se abre desde el móvil (app Setup, 📋) o con Alt+S.</li></ul>
+      <div class="cab"><span class="etq">Nuevo</span><h2 id="tit-notas">Novedades de la versión <span class="ver-web">1.4.0</span></h2><span class="fecha" id="fecha-notas"></span></div>
+      <ul id="lista-notas"><li><b>Diseño neón</b> en todo el programa, con página de Inicio nueva.</li><li><b>Panel de telemetría a pantalla completa</b> con animación de arranque.</li><li><b>4 estilos para tus overlays</b> y combustible en su propia ventana.</li><li><b>Móvil:</b> app Box Box, Cambio rápido y chat guardado con el móvil cerrado.</li><li><b>Banderas de todos los países</b> y volumen de iRacing.</li><li><b>Volante y pedales mucho más fluidos</b> y varios arreglos.</li></ul>
       <a class="mas" id="enlace-notas" href="https://github.com/superkaly33-ui/boxboxsim/releases/latest" target="_blank" rel="noopener">Ver todas las notas en GitHub →</a>
     </div></div>
   </section>
@@ -223,7 +223,7 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
             <a class="btn discord" href="https://discord.gg/ZvH73CzZ42">Únete al Discord</a>
             <a class="btn equis enlace-x" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.5 22H3.4l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg>Síguenos en X</a>
           </div>
-          <div class="datos"><span>Versión <b class="ver-web">1.2.1</b></span><span><b>Windows</b> 10 y 11</span><span><b>6 idiomas</b></span></div>
+          <div class="datos"><span>Versión <b class="ver-web">1.4.0</b></span><span><b>Windows</b> 10 y 11</span><span><b>6 idiomas</b></span></div>
         </div>
       </div>
       <div class="hud pantalla">
@@ -511,7 +511,7 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
         </div>
         <div class="hud">
           <span class="tit">Descarga</span>
-          <a class="btn verde" id="boton-descarga" href="#descargar" style="width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg><span id="texto-descarga">Descargar Box Box <span class="ver-web">1.2.1</span></span></a>
+          <a class="btn verde" id="boton-descarga" href="#descargar" style="width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg><span id="texto-descarga">Descargar Box Box <span class="ver-web">1.4.0</span></span></a>
           <div class="req" style="margin-top:16px">
             <span><b>Sistema:</b> Windows 10 u 11 (64 bits)</span>
             <span><b>Necesitas:</b> iRacing instalado</span>
@@ -583,11 +583,11 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
     bandera: '<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>'
   };
   const funciones = [
-    ["panel", "Panel de telemetría", "Standings, Relative, clima, combustible, duelo, pedales, neumáticos, dash, fuerza G, delta y mapa del circuito en una sola pantalla, ideal para un segundo monitor."],
-    ["capas", "Overlays en el juego", "Las tablas, el clima, el combustible, los pedales y el contador de FPS encima de iRacing, del tamaño y en el sitio que quieras."],
+    ["panel", "Panel de telemetría", "Standings, Relative, clima, combustible, duelo, pedales, neumáticos, dash, fuerza G, delta y mapa del circuito a pantalla completa, ideal para un segundo monitor. Arranca conectando con tu coche."],
+    ["capas", "Overlays en el juego", "Las tablas, el clima, el combustible, los pedales y el contador de FPS encima de iRacing, del tamaño y en el sitio que quieras. Varios con 4 estilos: Clásico, Neón, LCD ámbar y Matriz LED."],
     ["pantalla", "Estilo Gran Turismo · Pro", "Un HUD con el aspecto de Gran Turismo: posición, clasificación con banderas, mapa con triangulitos, panel rojo digital, relojes de aguja y relative. Cada pieza se mueve por separado."],
     ["voz", "Ingeniera de voz", "Avisos por radio y respuestas a tus preguntas con el micrófono, en tu idioma. Pídele la gasolina y las ruedas de la próxima parada y te las deja puestas."],
-    ["movil", "Móvil con chat traducido", "El chat de los demás pilotos traducido a tu idioma y un móvil con apps: clima, noticias, música, ranking, Discord y cámara. Plegable, se gira y se estira."],
+    ["movil", "Móvil con chat traducido", "El chat de los demás pilotos traducido a tu idioma y un móvil con apps: clima, noticias, música, ranking, Discord, cámara y el propio Box Box. Guarda el chat aunque lo tengas cerrado. Plegable, se gira y se estira."],
     ["llave", "Setup explicado", "Al cargar un setup ves la silueta del coche con todos sus ajustes explicados y si es más rápido o más lento en recta que el anterior."],
     ["bandera", "Retos y ranking", "Retos que cambian los lunes, miércoles y sábados para carreras cortas y largas, puntos, niveles y ranking online semanal y total."],
     ["copa", "Récords de vueltas limpias", "Tu mejor vuelta en cada circuito y con cada coche, vuelta ideal y aviso con celebración cuando bates un récord."],
@@ -598,6 +598,8 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
     ["corazon", "Pulsaciones", "Con un reloj y Pulsoid ves tus pulsaciones junto a los FPS mientras corres."],
     ["gota", "Calentamiento", "Minijuegos con tu volante para entrar en calor mientras esperas a que empiece la carrera."],
     ["escudo", "Oficina de licencias", "Tus licencias de cada categoría como carnés tipo tarjeta: clase, Safety Rating, iRating y sello de verificada, en una oficina con estanterías."],
+    ["pincel", "Diseño neón", "Todo el programa con un aspecto nuevo: página de inicio con tu última sesión, y tarjetas con foto para cada circuito, coche y overlay."],
+    ["chat", "Volumen de iRacing", "Una barra de 0 a 100 para el sonido de iRacing. Se guarda y se pone sola cada vez que abres el juego."],
     ["idioma", "Seis idiomas", "Español, English, Italiano, Français, Deutsch y Português."],
     ["escudo", "Tus datos en tu PC", "Tiempos, mapas y ajustes se guardan en tu ordenador, con copia de seguridad automática."]
   ];
@@ -610,7 +612,7 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
     ["Relative", "ov_relative.png", 0, "Los coches de delante y de detrás con la distancia en segundos."],
     ["Duelo", "ovx_duelo.png", 0, "Cuánto te sacan o les sacas al de delante y al de detrás."],
     ["Clima", "ovx_clima.png", 0, "Temperatura de pista y aire, humedad, lluvia y viento."],
-    ["Combustible", "ovx_combustible.png", 0, "Calculadora de gasolina: cuánto gastas y cuánto repostar."],
+    ["Combustible", "ovx_combustible.png", 0, "Calculadora de gasolina: cuánto gastas y cuánto repostar. Tres modelos y ventana propia."],
     ["Pedales y volante", "ov_pedales.png", 0, "Acelerador, freno, marcha y giro del volante en directo. <b>El volante es personalizable</b>: pon el tuyo con los mods disponibles en Discord."],
     ["FPS", "ovx_fps.png", 0, "FPS, CPU y RAM en una barra pequeña."],
     ["Chat", "ovx_chat.png", 0, "El chat de Twitch o YouTube encima del juego."],

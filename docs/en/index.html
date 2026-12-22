@@ -204,8 +204,8 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
 <main id="inicio">
   <section class="notas" id="novedades" aria-labelledby="tit-notas">
     <div class="wrap"><div class="caja">
-      <div class="cab"><span class="etq">New</span><h2 id="tit-notas">What's new in version <span class="ver-web">1.2.1</span></h2><span class="fecha" id="fecha-notas"></span></div>
-      <ul id="lista-notas"><li><b>Fixed:</b> the program sometimes closed when joining a session.</li><li><b>Fixed:</b> updating from inside the program now installs correctly.</li><li><b>New "Pro" Dash (pink)</b> in telemetry: relative, gear, your name in airport-board letters coloured by RPM, delta, brake bias, TC, ABS, map and colour-coded fuel.</li><li><b>Dash in its own window:</b> double-click the Dash to make it as big as you want.</li><li><b>Phone:</b> the Esc key holds Escape to leave the car, and smoother animation.</li><li><b>Standings / Relative:</b> clean text, no shadow.</li><li><b>Car setup window:</b> no longer pops up; open it from the phone (Setup app, 📋) or Alt+S.</li></ul>
+      <div class="cab"><span class="etq">New</span><h2 id="tit-notas">What's new in version <span class="ver-web">1.4.0</span></h2><span class="fecha" id="fecha-notas"></span></div>
+      <ul id="lista-notas"><li><b>Neon design</b> across the program, with a new Home page.</li><li><b>Full-screen telemetry dashboard</b> with a start-up animation.</li><li><b>4 styles for your overlays</b> and fuel in its own window.</li><li><b>Phone:</b> Box Box app, Quick switch and chat kept while closed.</li><li><b>Flags of every country</b> and iRacing volume.</li><li><b>Much smoother wheel and pedals</b> and several fixes.</li></ul>
       <a class="mas" id="enlace-notas" href="https://github.com/superkaly33-ui/boxboxsim/releases/latest" target="_blank" rel="noopener">See full notes on GitHub →</a>
     </div></div>
   </section>
@@ -223,7 +223,7 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
             <a class="btn discord" href="https://discord.gg/ZvH73CzZ42">Join the Discord</a>
             <a class="btn equis enlace-x" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.5 22H3.4l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg>Follow us on X</a>
           </div>
-          <div class="datos"><span>Version <b class="ver-web">1.2.1</b></span><span><b>Windows</b> 10 and 11</span><span><b>6 languages</b></span></div>
+          <div class="datos"><span>Version <b class="ver-web">1.4.0</b></span><span><b>Windows</b> 10 and 11</span><span><b>6 languages</b></span></div>
         </div>
       </div>
       <div class="hud pantalla">
@@ -511,7 +511,7 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
         </div>
         <div class="hud">
           <span class="tit">Download</span>
-          <a class="btn verde" id="boton-descarga" href="#descargar" style="width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg><span id="texto-descarga">Download Box Box <span class="ver-web">1.2.1</span></span></a>
+          <a class="btn verde" id="boton-descarga" href="#descargar" style="width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg><span id="texto-descarga">Download Box Box <span class="ver-web">1.4.0</span></span></a>
           <div class="req" style="margin-top:16px">
             <span><b>System:</b> Windows 10 or 11 (64-bit)</span>
             <span><b>You need:</b> iRacing installed</span>
@@ -583,11 +583,11 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
     bandera: '<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>'
   };
   const funciones = [
-    ["panel", "Telemetry dashboard", "Standings, Relative, weather, fuel, duel, pedals, tyres, dash, G-force, delta and track map on one screen, perfect for a second monitor."],
-    ["capas", "In-game overlays", "Tables, weather, fuel, pedals and the FPS counter on top of iRacing, at the size and position you want."],
+    ["panel", "Telemetry dashboard", "Standings, Relative, weather, fuel, duel, pedals, tyres, dash, G-force, delta and track map in full screen, perfect for a second monitor. It starts up by connecting to your car."],
+    ["capas", "In-game overlays", "Tables, weather, fuel, pedals and the FPS counter on top of iRacing, at the size and position you want. Several come in 4 styles: Classic, Neon, Amber LCD and LED Matrix."],
     ["pantalla", "Gran Turismo style · Pro", "A Gran Turismo–like HUD: position, standings with flags, track map with arrows, red digital panel, needle gauges and relative. Every piece moves separately."],
     ["voz", "Voice engineer", "Radio calls and answers to your questions through the microphone, in your language. Ask her for fuel and tyres for the next stop and she sets them for you."],
-    ["movil", "Phone with translated chat", "Other drivers' chat translated into your language and a phone with apps: weather, news, music, ranking, Discord and camera. Foldable, it rotates and stretches."],
+    ["movil", "Phone with translated chat", "Other drivers' chat translated into your language and a phone with apps: weather, news, music, ranking, Discord, camera and Box Box itself. It keeps the chat even while closed. Foldable, it rotates and stretches."],
     ["llave", "Setup explained", "When you load a setup you see the car's silhouette with every setting explained and whether it's faster or slower on straights than the previous one."],
     ["bandera", "Challenges and ranking", "Challenges that change on Mondays, Wednesdays and Saturdays for short and long races, points, levels and a weekly and all-time online ranking."],
     ["copa", "Clean-lap records", "Your best lap on every track with every car, ideal lap and a celebration when you set a new record."],
@@ -598,6 +598,8 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
     ["corazon", "Heart rate", "With a watch and Pulsoid you see your heart rate next to your FPS while you race."],
     ["gota", "Warm-up", "Mini-games with your wheel to warm up while you wait for the race to start."],
     ["escudo", "Licence office", "Your licences for each category as ID cards: class, Safety Rating, iRating and verified stamp, in an office with shelves."],
+    ["pincel", "Neon design", "A new look for the whole program: a home page with your last session, and photo cards for every track, car and overlay."],
+    ["chat", "iRacing volume", "A 0–100 slider for iRacing's sound. It is saved and applied every time you open the game."],
     ["idioma", "Six languages", "Español, English, Italiano, Français, Deutsch and Português."],
     ["escudo", "Your data on your PC", "Lap times, maps and settings are saved on your computer, with automatic backups."]
   ];
@@ -610,7 +612,7 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
     ["Relative", "ov_relative.png", 0, "The cars ahead and behind with the gap in seconds."],
     ["Duel", "ovx_duelo.png", 0, "How far you are from the car ahead and the car behind."],
     ["Weather", "ovx_clima.png", 0, "Track and air temperature, humidity, rain and wind."],
-    ["Fuel", "ovx_combustible.png", 0, "Fuel calculator: how much you use and how much to add."],
+    ["Fuel", "ovx_combustible.png", 0, "Fuel calculator: how much you use and how much to add. Three models and its own window."],
     ["Pedals and wheel", "ov_pedales.png", 0, "Live throttle, brake, gear and wheel rotation. <b>The wheel is customisable</b>: use your own with the mods available on Discord."],
     ["FPS", "ovx_fps.png", 0, "FPS, CPU and RAM in a small bar."],
     ["Chat", "ovx_chat.png", 0, "Your Twitch or YouTube chat on top of the game."],
