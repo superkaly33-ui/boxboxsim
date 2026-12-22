@@ -90,7 +90,7 @@ p{margin:0}
 .lista li{position:relative;padding-left:24px;color:var(--dim);font-size:15.5px}
 .lista li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:10px;border-radius:3px;background:var(--ac)}
 .lista li b{color:var(--ink);font-weight:600}
-.radio{margin-top:22px;max-width:420px;border-radius:12px;border:1px solid var(--line)}
+.radio{margin-top:22px;max-width:min(100%,420px);border-radius:12px;border:1px solid var(--line)}
 /* temas */
 .temas{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px}
 .tema{flex:0 0 min(78%,620px);scroll-snap-align:start;margin:0}
@@ -734,5 +734,6 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
 }
 </script>
 <script src="../nieve.js"></script>
+<script src="../luces.js"></script>
 </body>
 </html>
