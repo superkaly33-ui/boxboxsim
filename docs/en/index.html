@@ -156,6 +156,17 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
 @media (max-width:640px){.planes{grid-template-columns:minmax(0,1fr)}.top .btn{display:none}.hud{padding:18px}.pantalla{padding:6px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
 /* ranking online */
+.rk-zona{border-radius:16px;padding:20px 22px;border:1.5px solid rgba(76,141,255,.45);background:rgba(76,141,255,.07)}
+.rk-zona.siempre{border-color:rgba(250,204,21,.5);background:rgba(250,204,21,.06)}
+.rk-zona>p{margin:0 0 10px;color:var(--dim);font-size:14.5px}
+.rk-reglas{margin-top:30px}
+.rk-reglas .caja{overflow-x:auto;margin-top:14px}
+.rk-puntos{width:100%;border-collapse:collapse;font-size:16px}
+.rk-puntos th,.rk-puntos td{padding:10px;border-bottom:1px solid var(--line);text-align:center}
+.rk-puntos th{color:var(--dim);font-size:14px}
+.rk-puntos th:first-child,.rk-puntos td:first-child{text-align:left}
+.rk-puntos td b{color:var(--ac2);font-variant-numeric:tabular-nums}
+@media (max-width:640px){.rk-zona{padding:16px 14px}.rk-puntos th,.rk-puntos td{padding:9px 6px}}
 .rk2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .rk2 h3{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .rk2 h3 small{color:var(--dim);font-size:13px;font-weight:400}
@@ -462,29 +473,33 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
     <div class="wrap">
       <div class="cab">
         <h2>Driver ranking</h2>
-        <p class="lead" style="margin-top:14px">Earn points by racing clean in iRacing online races and complete the challenges that change on Mondays, Wednesdays and Saturdays. Who has the most points?</p>
+        <p class="lead" style="margin-top:14px">Every iRacing online race earns points for your finishing position and for how clean you race. There are two standings: this week and all time.</p>
       </div>
       <div class="hud" style="margin-top:30px">
         <span class="tit">Online ranking</span>
         <p class="rk-record" id="rk-record">👑 Most points in a single week: …</p>
         <div class="rk2">
-          <div>
-            <h3>This week <small>Top 5 · starts from zero every Monday</small></h3>
+          <div class="rk-zona">
+            <h3>Weekly</h3>
+            <p>Top 5. Starts from zero every Monday, so everyone has a chance.</p>
             <table class="rk-tabla"><tbody id="rk-semana"><tr class="vacio"><td colspan="4">Loading the ranking…</td></tr></tbody></table>
           </div>
-          <div>
-            <h3>👑 All time <small>Top 20 · never reset</small></h3>
+          <div class="rk-zona siempre">
+            <h3>👑 All time</h3>
+            <p>The 20 best ever. Never reset.</p>
             <table class="rk-tabla"><tbody id="rk-total"><tr class="vacio"><td colspan="4">Loading the ranking…</td></tr></tbody></table>
           </div>
         </div>
-        <p class="rk-nota">The all-time ranking is never reset: the 👑 keeps it until someone beats them. The weekly one starts from zero every Monday.</p>
       </div>
-      <div class="rk-como">
-        <div>
-          <h3>How to earn points</h3>
-          <ul class="lista" style="grid-template-columns:1fr;margin-top:14px"><li><b>Finish</b> a race: 20 (short) or 40 (long, 40 min or more)</li><li><b>Clean race (0x)</b>: 30 or 60</li><li><b>Win</b> 100, <b>podium</b> 50, <b>top 5</b> 25</li><li><b>Each position gained</b>: 5 · <b>each iRating point</b>: 1</li><li><b>Each clean lap</b>: 2</li><li><b>Challenges</b>: 90 to 300 extra points</li></ul>
+      <div class="hud rk-reglas" id="reglas">
+        <span class="tit">Rules and points</span>
+        <div class="rk-como" style="margin-top:0">
+          <div class="caja"><table class="rk-puntos"><thead><tr><th>Position</th><th>Normal race</th><th>3 hours or more</th></tr></thead><tbody><tr><td>1st</td><td><b>30</b></td><td><b>100</b></td></tr><tr><td>2nd</td><td><b>20</b></td><td><b>25</b></td></tr><tr><td>3rd</td><td><b>15</b></td><td><b>25</b></td></tr><tr><td>4th and 5th</td><td><b>10</b></td><td><b>25</b></td></tr><tr><td>6th to 10th</td><td><b>5</b></td><td><b>5</b></td></tr></tbody></table></div>
+          <div><h3>Clean racing bonus</h3><div class="caja" style="margin-top:6px"><table class="rk-puntos"><thead><tr><th>Incidents</th><th>Extra points</th></tr></thead><tbody><tr><td>0x</td><td><b>+15</b></td></tr><tr><td>1x, 2x or 3x</td><td><b>+5</b></td></tr><tr><td>4x or more</td><td><b>0</b></td></tr></tbody></table></div></div>
         </div>
-        <p class="aviso">Only online races against real drivers count (not against the AI). To appear, tick “Show me in the online ranking” in the program's Challenges tab.</p>
+        <p class="rk-nota" style="font-size:15px">Example: winning a race with no incidents is worth 45 points, or 115 in a 3-hour race.</p>
+        <ul class="lista" style="margin-top:16px"><li>Only <b>online races against real drivers</b> count, not races against the AI.</li><li>Your position is the one <b>in your class</b>.</li><li>You must complete at least <b>half the race</b>.</li><li><b>Challenges</b> raise your level but do not add to the ranking.</li><li>The same points count in both standings: <b>weekly</b> and <b>all time</b>.</li><li>To appear, tick <b>“Show me in the online ranking”</b> in the Challenges tab.</li></ul>
+        <p class="aviso" style="margin-top:20px">These rules arrive with Box Box 1.5, and everyone starts from zero.</p>
       </div>
     </div>
   </section>
@@ -710,7 +725,7 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
     pintarTabla("total");
   }
   async function cargar() {
-    try { const r = await fetch(URL_RANKING + "/ranking?semana=" + semanaISO(), {cache: "no-store"}); datos = await r.json(); pintar(); }
+    try { const r = await fetch(URL_RANKING + "/ranking?v=2&semana=" + semanaISO(), {cache: "no-store"}); datos = await r.json(); pintar(); }
     catch (e) { if (!datos) Object.values(tablas).forEach(([c]) => c.innerHTML = `<tr class="vacio"><td colspan="4">${T.error}</td></tr>`); }
   }
   cargar();

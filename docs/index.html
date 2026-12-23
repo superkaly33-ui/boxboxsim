@@ -156,6 +156,17 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
 @media (max-width:640px){.planes{grid-template-columns:minmax(0,1fr)}.top .btn{display:none}.hud{padding:18px}.pantalla{padding:6px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
 /* ranking online */
+.rk-zona{border-radius:16px;padding:20px 22px;border:1.5px solid rgba(76,141,255,.45);background:rgba(76,141,255,.07)}
+.rk-zona.siempre{border-color:rgba(250,204,21,.5);background:rgba(250,204,21,.06)}
+.rk-zona>p{margin:0 0 10px;color:var(--dim);font-size:14.5px}
+.rk-reglas{margin-top:30px}
+.rk-reglas .caja{overflow-x:auto;margin-top:14px}
+.rk-puntos{width:100%;border-collapse:collapse;font-size:16px}
+.rk-puntos th,.rk-puntos td{padding:10px;border-bottom:1px solid var(--line);text-align:center}
+.rk-puntos th{color:var(--dim);font-size:14px}
+.rk-puntos th:first-child,.rk-puntos td:first-child{text-align:left}
+.rk-puntos td b{color:var(--ac2);font-variant-numeric:tabular-nums}
+@media (max-width:640px){.rk-zona{padding:16px 14px}.rk-puntos th,.rk-puntos td{padding:9px 6px}}
 .rk2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .rk2 h3{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .rk2 h3 small{color:var(--dim);font-size:13px;font-weight:400}
@@ -462,29 +473,33 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
     <div class="wrap">
       <div class="cab">
         <h2>Ranking de pilotos</h2>
-        <p class="lead" style="margin-top:14px">Gana puntos corriendo limpio en carreras online de iRacing y completa los retos que cambian los lunes, miércoles y sábados. ¿Quién tiene más puntos?</p>
+        <p class="lead" style="margin-top:14px">Cada carrera online de iRacing suma puntos según tu puesto y lo limpio que corras. Hay dos clasificaciones: la de la semana y la de siempre.</p>
       </div>
       <div class="hud" style="margin-top:30px">
         <span class="tit">Ranking online</span>
         <p class="rk-record" id="rk-record">👑 Récord de puntos en una semana: …</p>
         <div class="rk2">
-          <div>
-            <h3>Esta semana <small>Los 5 primeros · empieza de cero cada lunes</small></h3>
+          <div class="rk-zona">
+            <h3>Semanal</h3>
+            <p>Los 5 primeros. Empieza de cero cada lunes, así que todos tienen opciones.</p>
             <table class="rk-tabla"><tbody id="rk-semana"><tr class="vacio"><td colspan="4">Cargando el ranking…</td></tr></tbody></table>
           </div>
-          <div>
-            <h3>👑 Total de siempre <small>Los 20 primeros · no se borra nunca</small></h3>
+          <div class="rk-zona siempre">
+            <h3>👑 Para siempre</h3>
+            <p>Los 20 primeros de la historia. No se borra nunca.</p>
             <table class="rk-tabla"><tbody id="rk-total"><tr class="vacio"><td colspan="4">Cargando el ranking…</td></tr></tbody></table>
           </div>
         </div>
-        <p class="rk-nota">El ranking total no se borra nunca: el 👑 sigue siéndolo hasta que alguien le supere. El semanal empieza de cero cada lunes.</p>
       </div>
-      <div class="rk-como">
-        <div>
-          <h3>Cómo se ganan puntos</h3>
-          <ul class="lista" style="grid-template-columns:1fr;margin-top:14px"><li><b>Terminar</b> una carrera: 20 (corta) o 40 (larga, 40 min o más)</li><li><b>Carrera limpia (0x)</b>: 30 o 60</li><li><b>Ganar</b> 100, <b>podio</b> 50, <b>top 5</b> 25</li><li><b>Cada puesto ganado</b>: 5 · <b>cada punto de iRating</b>: 1</li><li><b>Cada vuelta limpia</b>: 2</li><li><b>Retos</b>: de 90 a 300 puntos extra</li></ul>
+      <div class="hud rk-reglas" id="reglas">
+        <span class="tit">Reglas y puntos</span>
+        <div class="rk-como" style="margin-top:0">
+          <div class="caja"><table class="rk-puntos"><thead><tr><th>Puesto</th><th>Carrera normal</th><th>3 horas o más</th></tr></thead><tbody><tr><td>1.º</td><td><b>30</b></td><td><b>100</b></td></tr><tr><td>2.º</td><td><b>20</b></td><td><b>25</b></td></tr><tr><td>3.º</td><td><b>15</b></td><td><b>25</b></td></tr><tr><td>4.º y 5.º</td><td><b>10</b></td><td><b>25</b></td></tr><tr><td>6.º al 10.º</td><td><b>5</b></td><td><b>5</b></td></tr></tbody></table></div>
+          <div><h3>Extra por correr limpio</h3><div class="caja" style="margin-top:6px"><table class="rk-puntos"><thead><tr><th>Incidentes</th><th>Puntos extra</th></tr></thead><tbody><tr><td>0x</td><td><b>+15</b></td></tr><tr><td>1x, 2x o 3x</td><td><b>+5</b></td></tr><tr><td>4x o más</td><td><b>0</b></td></tr></tbody></table></div></div>
         </div>
-        <p class="aviso">Solo cuentan las carreras online contra pilotos reales (no contra la IA). Para salir, marca «Salir en el ranking online» en la pestaña Retos del programa.</p>
+        <p class="rk-nota" style="font-size:15px">Ejemplo: ganar una carrera sin incidentes son 45 puntos, y 115 si es de 3 horas.</p>
+        <ul class="lista" style="margin-top:16px"><li>Solo cuentan las carreras <b>online contra pilotos reales</b>, no contra la IA.</li><li>El puesto es el de <b>tu clase</b>.</li><li>Hay que completar al menos <b>media carrera</b>.</li><li>Los <b>retos</b> suben tu nivel, pero no suman en el ranking.</li><li>Los mismos puntos cuentan en las dos zonas: la <b>semanal</b> y la de <b>siempre</b>.</li><li>Para salir, marca <b>«Salir en el ranking online»</b> en la pestaña Retos.</li></ul>
+        <p class="aviso" style="margin-top:20px">Estas reglas llegan con Box Box 1.5, y con ellas todos empiezan de cero.</p>
       </div>
     </div>
   </section>
@@ -710,7 +725,7 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
     pintarTabla("total");
   }
   async function cargar() {
-    try { const r = await fetch(URL_RANKING + "/ranking?semana=" + semanaISO(), {cache: "no-store"}); datos = await r.json(); pintar(); }
+    try { const r = await fetch(URL_RANKING + "/ranking?v=2&semana=" + semanaISO(), {cache: "no-store"}); datos = await r.json(); pintar(); }
     catch (e) { if (!datos) Object.values(tablas).forEach(([c]) => c.innerHTML = `<tr class="vacio"><td colspan="4">${T.error}</td></tr>`); }
   }
   cargar();
