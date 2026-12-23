@@ -152,8 +152,10 @@ details p{color:var(--dim);padding:0 0 18px;max-width:75ch}
 footer{padding:40px 0 50px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-between;align-items:center}
 footer .enl{display:flex;gap:10px;flex-wrap:wrap}
-@media (max-width:900px){.apilado .txt,.hero-txt,.ing,.dos,.dos.inv,.juego,.descarga{grid-template-columns:minmax(0,1fr)}.dos.inv .foto{order:-1}.nav{display:none}}
-@media (max-width:640px){.planes{grid-template-columns:minmax(0,1fr)}.top .btn{display:none}.hud{padding:18px}.pantalla{padding:6px}}
+@media (max-width:900px){.apilado .txt,.hero-txt,.ing,.dos,.dos.inv,.juego,.descarga{grid-template-columns:minmax(0,1fr)}.dos.inv .foto{order:-1}
+/* movil: todas las secciones a la vista, como en el PC */
+.top{position:relative}.top .wrap{padding-top:10px;padding-bottom:14px}.nav{order:9;width:100%;gap:8px;margin-top:4px}.nav a{flex:1 1 auto;text-align:center;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);padding:10px 12px}}
+@media (max-width:640px){.planes{grid-template-columns:minmax(0,1fr)}.marca small{display:none}.hud{padding:18px}.pantalla{padding:6px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
 /* ranking online */
 .rk-zona{border-radius:16px;padding:20px 22px;border:1.5px solid rgba(76,141,255,.45);background:rgba(76,141,255,.07)}
@@ -748,6 +750,7 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
 
 }
 </script>
+<script src="movil.js"></script>
 <script src="nieve.js"></script>
 <script src="luces.js"></script>
 </body>
