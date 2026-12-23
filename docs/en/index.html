@@ -199,6 +199,16 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
 .notas li{color:var(--dim);font-size:15px;line-height:1.5}
 .notas li b{color:var(--ink)}
 .notas .mas{display:inline-block;margin-top:12px;color:var(--ac2);font-weight:700;text-decoration:none;font-size:14px}
+.prox .caja{border-color:rgba(47,220,106,.55);background:linear-gradient(135deg,rgba(47,220,106,.12),rgba(16,27,51,.9) 55%);box-shadow:0 0 28px rgba(47,220,106,.12)}
+.prox .etq{background:#2fdc6a}
+.prox .cuenta{margin-left:auto;padding:6px 14px;border-radius:999px;border:1.5px solid rgba(47,220,106,.6);color:#7ff0a8;font-weight:800;font-variant-numeric:tabular-nums}
+.prox .dos15{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:12px}
+.prox p{margin:0;color:var(--dim)}
+.prox ul{display:block;margin-top:10px}.prox li{margin:0 0 9px}.prox li a{color:var(--ac2)}
+.prox video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;border:1px solid var(--line);background:#000}
+.prox figure{margin:0}.prox figcaption{margin-top:8px;font-size:13px;color:var(--dim)}
+.prox+.notas{padding-top:20px}
+@media (max-width:900px){.prox .dos15{grid-template-columns:minmax(0,1fr);gap:18px}.prox .cuenta{margin-left:0}}
 </style>
 </head>
 <body>
@@ -215,6 +225,26 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
 </header>
 
 <main id="inicio">
+  <section class="notas prox" id="proximamente" aria-labelledby="tit-prox">
+    <div class="wrap"><div class="caja">
+      <div class="cab"><span class="etq">Coming soon</span><h2 id="tit-prox">Box Box 1.5</h2><span class="cuenta" id="cuenta15">In 48 hours</span></div>
+      <p>The next version is almost ready. Here's what's in it:</p>
+      <div class="dos15">
+        <ul><li><b>Rude gesture and angry hand.</b> Press a wheel button and the driver's gloved hand appears. Only you see it, your rivals don't. Off by default.</li><li><b>Points league.</b> Score in every online race based on your position and incidents. With a weekly table and an all-time one. <a href="#ranking">See the rules</a></li><li><b>Better Standings.</b> Positions are bigger, and the table no longer disappears while you wait between qualifying and the race.</li><li><b>A smarter engineer.</b> On the formation lap she tells you which number to follow. No more false lapping calls or contradictory rain advice.</li><li><b>Engine sound your way.</b> Run iRacing's sound through a tunnel, a garage, between walls or inside the helmet, and adjust bass and treble.</li><li><b>PIN on start-up.</b> Optional, 4 digits, so nobody else can open your program.</li></ul>
+        <figure><video id="video15" src="../img/gestos_1.5.mp4" poster="../img/gestos_1.5.jpg" muted loop playsinline controls preload="metadata" width="1280" height="720" aria-label="Video: the driver's gloved hand makes a rude gesture to the left and an angry one to the right"></video><figcaption>Both 1.5 gestures: the program's own animation over iRacing screenshots in an F4.</figcaption></figure>
+      </div>
+    </div></div>
+  </section>
+  <script>
+  { /* cuenta atras de la 1.5 (25-dic-2026, 14:30 hora de Madrid) y video solo cuando se ve */
+    const fin = Date.parse("2026-12-25T13:30:00Z"), c = document.getElementById("cuenta15"), v = document.getElementById("video15");
+    const pinta = () => { const m = Math.ceil((fin - Date.now()) / 60000); c.textContent = m > 2880 ? "In 48 hours" : m > 0 ? "In {h} h {m} min".replace("{h}", Math.floor(m / 60)).replace("{m}", m % 60) : "Very soon"; };
+    pinta(); setInterval(pinta, 20000);
+    if (!matchMedia("(prefers-reduced-motion:reduce)").matches)
+      new IntersectionObserver(([x]) => x.isIntersecting ? v.play().catch(() => {}) : v.pause(), {threshold: .4}).observe(v);
+  }
+  </script>
+
   <section class="notas" id="novedades" aria-labelledby="tit-notas">
     <div class="wrap"><div class="caja">
       <div class="cab"><span class="etq">New</span><h2 id="tit-notas">What's new in version <span class="ver-web">1.4.0</span></h2><span class="fecha" id="fecha-notas"></span></div>
