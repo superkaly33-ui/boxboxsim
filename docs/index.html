@@ -206,6 +206,7 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
 .prox p{margin:0;color:var(--dim)}
 .prox ul{display:block;margin-top:10px}.prox li{margin:0 0 9px}.prox li a{color:var(--ac2)}
 .prox video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;border:1px solid var(--line);background:#000}
+.prox .med15{display:grid;gap:18px}.prox .comb15 img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
 .prox figure{margin:0}.prox figcaption{margin-top:8px;font-size:13px;color:var(--dim)}
 .prox+.notas{padding-top:20px}
 @media (max-width:900px){.prox .dos15{grid-template-columns:minmax(0,1fr);gap:18px}.prox .cuenta{margin-left:0}}
@@ -230,8 +231,8 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
       <div class="cab"><span class="etq">Próximamente</span><h2 id="tit-prox">Box Box 1.5</h2><span class="cuenta" id="cuenta15">En 48 horas</span></div>
       <p>La próxima versión está casi lista. Esto es lo que trae:</p>
       <div class="dos15">
-        <ul><li><b>Corte de manga y mano enfadada.</b> Pulsa un botón del volante y sale la mano del piloto con guante. Solo lo ves tú, los rivales no. Viene apagado.</li><li><b>Liga de puntos.</b> Suma en cada carrera online según tu puesto y tus incidentes. Con clasificación semanal y otra para siempre. <a href="#ranking">Ver reglas</a></li><li><b>Standings mejorado.</b> El puesto se ve más grande, y la tabla ya no desaparece mientras esperas entre la clasificación y la carrera.</li><li><b>Ingeniera más lista.</b> En la vuelta de formación te dice detrás de qué número vas. Ya no avisa de doblajes falsos ni se contradice con la lluvia.</li><li><b>Sonido del motor a tu gusto.</b> Pasa el sonido de iRacing por un túnel, unos boxes, entre muros o dentro del casco, y ajusta graves y agudos.</li><li><b>PIN al abrir.</b> Opcional, de 4 números, para que nadie más entre en tu programa.</li></ul>
-        <figure><video id="video15" src="img/gestos_1.5.mp4" poster="img/gestos_1.5.jpg" muted loop playsinline controls preload="metadata" width="1280" height="720" aria-label="Vídeo: la mano con guante del piloto hace un corte de manga a la izquierda y un gesto de enfado a la derecha"></video><figcaption>Los dos gestos de la 1.5, con la animación del programa sobre capturas de iRacing en un F4.</figcaption></figure>
+        <ul><li><b>Corte de manga y mano enfadada.</b> Pulsa un botón del volante y sale la mano del piloto con guante. Solo lo ves tú, los rivales no. Viene apagado.</li><li><b>Liga de puntos.</b> Suma en cada carrera online según tu puesto y tus incidentes. Con clasificación semanal y otra para siempre. <a href="#ranking">Ver reglas</a></li><li><b>Standings mejorado.</b> El puesto se ve más grande, y la tabla ya no desaparece mientras esperas entre la clasificación y la carrera.</li><li><b>Combustible en vertical.</b> Un modelo nuevo, estrecho y alto: si llegas o no en grande, cuánto repostar, en qué vuelta parar y si vas gastando de más.</li><li><b>Ingeniera más lista.</b> En la vuelta de formación te dice detrás de qué número vas. Te avisa si un rival se te echa encima o si hay un accidente justo delante, y ya no da doblajes falsos ni se contradice con la lluvia.</li><li><b>Sonido del motor a tu gusto.</b> Pasa el sonido de iRacing por un túnel, unos boxes, entre muros o dentro del casco, y ajusta graves y agudos.</li><li><b>PIN al abrir.</b> Opcional, de 4 números, para que nadie más entre en tu programa.</li></ul>
+        <div class="med15"><figure><video id="video15" src="img/gestos_1.5.mp4" poster="img/gestos_1.5.jpg" muted loop playsinline controls preload="metadata" width="1280" height="720" aria-label="Vídeo: la mano con guante del piloto hace un corte de manga a la izquierda y un gesto de enfado a la derecha"></video><figcaption>Los dos gestos de la 1.5, con la animación del programa sobre capturas de iRacing en un F4.</figcaption></figure><figure class="comb15"><img src="img/combustible_vertical.jpg" alt="Overlay de combustible vertical en tres casos: llegas, vas justo y no llegas" width="1660" height="772" loading="lazy"><figcaption>El nuevo combustible vertical: llegas, vas justo o no llegas (datos de ejemplo).</figcaption></figure></div>
       </div>
     </div></div>
   </section>
@@ -780,7 +781,7 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
 
 }
 </script>
-<script src="movil.js"></script>
+<script src="movil.js?v=2"></script>
 <script src="nieve.js"></script>
 <script src="luces.js"></script>
 </body>

@@ -206,6 +206,7 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
 .prox p{margin:0;color:var(--dim)}
 .prox ul{display:block;margin-top:10px}.prox li{margin:0 0 9px}.prox li a{color:var(--ac2)}
 .prox video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;border:1px solid var(--line);background:#000}
+.prox .med15{display:grid;gap:18px}.prox .comb15 img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
 .prox figure{margin:0}.prox figcaption{margin-top:8px;font-size:13px;color:var(--dim)}
 .prox+.notas{padding-top:20px}
 @media (max-width:900px){.prox .dos15{grid-template-columns:minmax(0,1fr);gap:18px}.prox .cuenta{margin-left:0}}
@@ -230,8 +231,8 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
       <div class="cab"><span class="etq">Coming soon</span><h2 id="tit-prox">Box Box 1.5</h2><span class="cuenta" id="cuenta15">In 48 hours</span></div>
       <p>The next version is almost ready. Here's what's in it:</p>
       <div class="dos15">
-        <ul><li><b>Rude gesture and angry hand.</b> Press a wheel button and the driver's gloved hand appears. Only you see it, your rivals don't. Off by default.</li><li><b>Points league.</b> Score in every online race based on your position and incidents. With a weekly table and an all-time one. <a href="#ranking">See the rules</a></li><li><b>Better Standings.</b> Positions are bigger, and the table no longer disappears while you wait between qualifying and the race.</li><li><b>A smarter engineer.</b> On the formation lap she tells you which number to follow. No more false lapping calls or contradictory rain advice.</li><li><b>Engine sound your way.</b> Run iRacing's sound through a tunnel, a garage, between walls or inside the helmet, and adjust bass and treble.</li><li><b>PIN on start-up.</b> Optional, 4 digits, so nobody else can open your program.</li></ul>
-        <figure><video id="video15" src="../img/gestos_1.5.mp4" poster="../img/gestos_1.5.jpg" muted loop playsinline controls preload="metadata" width="1280" height="720" aria-label="Video: the driver's gloved hand makes a rude gesture to the left and an angry one to the right"></video><figcaption>Both 1.5 gestures: the program's own animation over iRacing screenshots in an F4.</figcaption></figure>
+        <ul><li><b>Rude gesture and angry hand.</b> Press a wheel button and the driver's gloved hand appears. Only you see it, your rivals don't. Off by default.</li><li><b>Points league.</b> Score in every online race based on your position and incidents. With a weekly table and an all-time one. <a href="#ranking">See the rules</a></li><li><b>Better Standings.</b> Positions are bigger, and the table no longer disappears while you wait between qualifying and the race.</li><li><b>Vertical fuel overlay.</b> A new tall, narrow model: whether you'll make it in big letters, how much to add, which lap to pit on and if you're using too much.</li><li><b>A smarter engineer.</b> On the formation lap she tells you which number to follow. She warns you when a rival is closing fast or there's an accident right ahead. No more false lapping calls or contradictory rain advice.</li><li><b>Engine sound your way.</b> Run iRacing's sound through a tunnel, a garage, between walls or inside the helmet, and adjust bass and treble.</li><li><b>PIN on start-up.</b> Optional, 4 digits, so nobody else can open your program.</li></ul>
+        <div class="med15"><figure><video id="video15" src="../img/gestos_1.5.mp4" poster="../img/gestos_1.5.jpg" muted loop playsinline controls preload="metadata" width="1280" height="720" aria-label="Video: the driver's gloved hand makes a rude gesture to the left and an angry one to the right"></video><figcaption>Both 1.5 gestures: the program's own animation over iRacing screenshots in an F4.</figcaption></figure><figure class="comb15"><img src="../img/combustible_vertical_en.jpg" alt="Vertical fuel overlay in three cases: enough fuel, tight and not enough" width="1660" height="772" loading="lazy"><figcaption>The new vertical fuel overlay: you'll make it, it's tight, or you won't (sample data).</figcaption></figure></div>
       </div>
     </div></div>
   </section>
@@ -780,7 +781,7 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
 
 }
 </script>
-<script src="../movil.js"></script>
+<script src="../movil.js?v=2"></script>
 <script src="../nieve.js"></script>
 <script src="../luces.js"></script>
 </body>

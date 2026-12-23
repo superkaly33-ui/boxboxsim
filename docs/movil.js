@@ -65,6 +65,7 @@
     const e = document.createElement("span");
     e.className = "ampliar";
     e.textContent = "🔍 " + T[1];
+    if (caja.querySelector("figcaption")) { e.style.top = "10px"; e.style.bottom = "auto"; }     // arriba: que no tape el pie de foto
     caja.append(e);
   });
 })();
