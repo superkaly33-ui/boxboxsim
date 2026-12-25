@@ -228,19 +228,17 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
 <main id="inicio">
   <section class="notas prox" id="proximamente" aria-labelledby="tit-prox">
     <div class="wrap"><div class="caja">
-      <div class="cab"><span class="etq">Coming soon</span><h2 id="tit-prox">Box Box 1.5</h2><span class="cuenta" id="cuenta15">In 48 hours</span></div>
-      <p>The next version is almost ready. Here's what's in it:</p>
+      <div class="cab"><span class="etq">Out now</span><h2 id="tit-prox">Box Box 1.5</h2><span class="cuenta" id="cuenta15">25 December</span></div>
+      <p>Version 1.5 is out. If you already have Box Box, it updates from the program itself. Here are the highlights:</p>
       <div class="dos15">
-        <ul><li><b>Rude gesture and angry hand.</b> Press a wheel button and the driver's gloved hand appears. Only you see it, your rivals don't. Off by default.</li><li><b>Points league.</b> Score in every online race based on your position and incidents. With a weekly table and an all-time one. <a href="#ranking">See the rules</a></li><li><b>Better Standings.</b> Positions are bigger, and the table no longer disappears while you wait between qualifying and the race.</li><li><b>Vertical fuel overlay.</b> A new tall, narrow model: whether you'll make it in big letters, how much to add, which lap to pit on and if you're using too much.</li><li><b>A smarter engineer.</b> On the formation lap she tells you which number to follow. She warns you when a rival is closing fast or there's an accident right ahead. No more false lapping calls or contradictory rain advice.</li><li><b>Engine sound your way.</b> Run iRacing's sound through a tunnel, a garage, between walls or inside the helmet, and adjust bass and treble.</li><li><b>PIN on start-up.</b> Optional, 4 digits, so nobody else can open your program.</li></ul>
+        <ul><li><b>Rude gesture and angry hand.</b> Press a wheel button and the driver's gloved hand appears. Only you see it, your rivals don't. Off by default.</li><li><b>Points league.</b> Score in every online race based on your position and incidents. With a weekly table and an all-time one. <a href="#ranking">See the rules</a></li><li><b>Better Standings.</b> Positions are bigger, and the table no longer disappears while you wait between qualifying and the race.</li><li><b>Vertical fuel overlay.</b> A new tall, narrow model: whether you'll make it in big letters, how much to add, which lap to pit on and if you're using too much.</li><li><b>A smarter engineer.</b> On the formation lap she tells you which number to follow. She warns you when a rival is closing fast or there's an accident right ahead. No more false lapping calls or contradictory rain advice.</li><li><b>Engine sound your way.</b> Run iRacing's sound through a tunnel, a garage, between walls or inside the helmet, and adjust bass and treble.</li><li><b>PIN on start-up.</b> Optional, 4 digits, so nobody else can open your program.</li><li><b>PC Box.</b> Your PC's usage and temperatures with status lights, and it tells you if there's a bottleneck while you race.</li><li><b>Much lighter.</b> The installer goes from 148 to 51 MB.</li></ul>
         <div class="med15"><figure><video id="video15" src="../img/gestos_1.5.mp4" poster="../img/gestos_1.5.jpg" muted loop playsinline controls preload="metadata" width="1280" height="720" aria-label="Video: the driver's gloved hand makes a rude gesture to the left and an angry one to the right"></video><figcaption>Both 1.5 gestures: the program's own animation over iRacing screenshots in an F4.</figcaption></figure><figure class="comb15"><img src="../img/combustible_vertical_en.jpg" alt="Vertical fuel overlay in three cases: enough fuel, tight and not enough" width="1660" height="772" loading="lazy"><figcaption>The new vertical fuel overlay: you'll make it, it's tight, or you won't (sample data).</figcaption></figure></div>
       </div>
     </div></div>
   </section>
   <script>
-  { /* cuenta atras de la 1.5 (25-dic-2026, 14:30 hora de Madrid) y video solo cuando se ve */
-    const fin = Date.parse("2026-12-25T13:30:00Z"), c = document.getElementById("cuenta15"), v = document.getElementById("video15");
-    const pinta = () => { const m = Math.ceil((fin - Date.now()) / 60000); c.textContent = m > 2880 ? "In 48 hours" : m > 0 ? "In {h} h {m} min".replace("{h}", Math.floor(m / 60)).replace("{m}", m % 60) : "Very soon"; };
-    pinta(); setInterval(pinta, 20000);
+  { /* el video solo corre cuando se ve */
+    const v = document.getElementById("video15");
     if (!matchMedia("(prefers-reduced-motion:reduce)").matches)
       new IntersectionObserver(([x]) => x.isIntersecting ? v.play().catch(() => {}) : v.pause(), {threshold: .4}).observe(v);
   }
@@ -248,8 +246,8 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
 
   <section class="notas" id="novedades" aria-labelledby="tit-notas">
     <div class="wrap"><div class="caja">
-      <div class="cab"><span class="etq">New</span><h2 id="tit-notas">What's new in version <span class="ver-web">1.4.0</span></h2><span class="fecha" id="fecha-notas"></span></div>
-      <ul id="lista-notas"><li><b>Neon design</b> across the program, with a new Home page.</li><li><b>Full-screen telemetry dashboard</b> with a start-up animation.</li><li><b>4 styles for your overlays</b> and fuel in its own window.</li><li><b>Phone:</b> Box Box app, Quick switch and chat kept while closed.</li><li><b>Flags of every country</b> and iRacing volume.</li><li><b>Much smoother wheel and pedals</b> and several fixes.</li></ul>
+      <div class="cab"><span class="etq">New</span><h2 id="tit-notas">What's new in version <span class="ver-web">1.5.0</span></h2><span class="fecha" id="fecha-notas"></span></div>
+      <ul id="lista-notas"><li><b>PC Box:</b> your PC's status with lights and bottleneck warnings.</li><li><b>Vertical fuel overlay</b> and overlays that are easier to move.</li><li><b>Smarter engineer</b> on the formation lap, with rivals and crashes.</li><li><b>Optional mods:</b> engine sound, image, gestures and storm.</li><li><b>Setup folders</b> for each car and a new ranking.</li><li><b>Much lighter program</b> and several fixes.</li></ul>
       <a class="mas" id="enlace-notas" href="https://github.com/superkaly33-ui/boxboxsim/releases/latest" target="_blank" rel="noopener">See full notes on GitHub →</a>
     </div></div>
   </section>
@@ -267,7 +265,7 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
             <a class="btn discord" href="https://discord.gg/ZvH73CzZ42">Join the Discord</a>
             <a class="btn equis enlace-x" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.5 22H3.4l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg>Follow us on X</a>
           </div>
-          <div class="datos"><span>Version <b class="ver-web">1.4.0</b></span><span><b>Windows</b> 10 and 11</span><span><b>6 languages</b></span></div>
+          <div class="datos"><span>Version <b class="ver-web">1.5.0</b></span><span><b>Windows</b> 10 and 11</span><span><b>6 languages</b></span></div>
         </div>
       </div>
       <div class="hud pantalla">
@@ -532,7 +530,7 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
         </div>
         <p class="rk-nota" style="font-size:15px">Example: winning a race with no incidents is worth 45 points, or 115 in a 3-hour race.</p>
         <ul class="lista" style="margin-top:16px"><li>Only <b>online races against real drivers</b> count, not races against the AI.</li><li>Your position is the one <b>in your class</b>.</li><li>You must complete at least <b>half the race</b>.</li><li><b>Challenges</b> raise your level but do not add to the ranking.</li><li>The same points count in both standings: <b>weekly</b> and <b>all time</b>.</li><li>To appear, tick <b>“Show me in the online ranking”</b> in the Challenges tab.</li></ul>
-        <p class="aviso" style="margin-top:20px">These rules arrive with Box Box 1.5, and everyone starts from zero.</p>
+        <p class="aviso" style="margin-top:20px">These are the Box Box 1.5 rules: everyone started from zero with them.</p>
       </div>
     </div>
   </section>
@@ -578,7 +576,7 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
         </div>
         <div class="hud">
           <span class="tit">Download</span>
-          <a class="btn verde" id="boton-descarga" href="#descargar" style="width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg><span id="texto-descarga">Download Box Box <span class="ver-web">1.4.0</span></span></a>
+          <a class="btn verde" id="boton-descarga" href="#descargar" style="width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg><span id="texto-descarga">Download Box Box <span class="ver-web">1.5.0</span></span></a>
           <div class="req" style="margin-top:16px">
             <span><b>System:</b> Windows 10 or 11 (64-bit)</span>
             <span><b>You need:</b> iRacing installed</span>
