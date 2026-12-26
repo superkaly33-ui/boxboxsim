@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Box Box · Telemetry and Overlays for iRacing</title>
+<title>Box Box · Telemetry and Overlays for iRacing and Le Mans Ultimate</title>
 <meta name="claude:search" content="Página web de presentación de un programa gratuito para Windows con telemetría, overlays e ingeniera de voz para simracing. Muestra capturas reales del programa, sus funciones, la versión Pro, la descarga y preguntas frecuentes. Estilo oscuro tipo muro de boxes con marcos naranjas brillantes.">
-<meta name="description" content="Free Windows app: telemetry dashboard, in-game overlays, voice race engineer, clean-lap records and iRacing graphics settings, all in one place.">
-<meta property="og:title" content="Box Box · Telemetry and Overlays for iRacing">
+<meta name="description" content="Free Windows app: telemetry dashboard, in-game overlays, voice race engineer, clean-lap records and iRacing graphics settings, all in one place. For iRacing and Le Mans Ultimate.">
+<meta property="og:title" content="Box Box · Telemetry and Overlays for iRacing and Le Mans Ultimate">
 <meta property="og:description" content="Telemetry dashboard, overlays, voice engineer and records. Free for Windows.">
 <meta property="og:image" content="../img/telemetria.jpg">
 <link rel="icon" href="../img/favicon.png">
@@ -216,7 +216,7 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
 
 <header class="top">
   <div class="wrap">
-    <a class="marca" href="#inicio"><img src="../img/favicon.png" alt="" width="38" height="38"><span>Box Box<small>Telemetry and Overlays for iRacing</small></span></a>
+    <a class="marca" href="#inicio"><img src="../img/favicon.png" alt="" width="38" height="38"><span>Box Box<small>Telemetry and Overlays for iRacing and Le Mans Ultimate</small></span></a>
     <nav class="nav" aria-label="Sections">
       <a href="#funciones">Features</a><a href="#ingeniera">Engineer</a><a href="#voz">Voice</a><a href="#overlays">Overlays</a><a href="#records">Records</a><a href="#analizador">Telemetry</a><a href="#setup">Setup</a><a href="#ranking">Ranking</a><a href="#pro">Free &amp; Pro</a><a href="#preguntas">FAQ</a>
     </nav>
@@ -228,25 +228,18 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
 <main id="inicio">
   <section class="notas prox" id="proximamente" aria-labelledby="tit-prox">
     <div class="wrap"><div class="caja">
-      <div class="cab"><span class="etq">Out now</span><h2 id="tit-prox">Box Box 1.5</h2><span class="cuenta" id="cuenta15">25 December</span></div>
-      <p>Version 1.5 is out. If you already have Box Box, it updates from the program itself. Here are the highlights:</p>
+      <div class="cab"><span class="etq">Out now</span><h2 id="tit-prox">Box Box 1.7</h2><span class="cuenta">26 December</span></div>
+      <p>Version 1.7 is out. If you already have Box Box, it lets you know and updates from the program itself. Here are the highlights:</p>
       <div class="dos15">
-        <ul><li><b>Rude gesture and angry hand.</b> Press a wheel button and the driver's gloved hand appears. Only you see it, your rivals don't. Off by default.</li><li><b>Points league.</b> Score in every online race based on your position and incidents. With a weekly table and an all-time one. <a href="#ranking">See the rules</a></li><li><b>Better Standings.</b> Positions are bigger, and the table no longer disappears while you wait between qualifying and the race.</li><li><b>Vertical fuel overlay.</b> A new tall, narrow model: whether you'll make it in big letters, how much to add, which lap to pit on and if you're using too much.</li><li><b>A smarter engineer.</b> On the formation lap she tells you which number to follow. She warns you when a rival is closing fast or there's an accident right ahead. No more false lapping calls or contradictory rain advice.</li><li><b>Engine sound your way.</b> Run iRacing's sound through a tunnel, a garage, between walls or inside the helmet, and adjust bass and treble.</li><li><b>PIN on start-up.</b> Optional, 4 digits, so nobody else can open your program.</li><li><b>PC Box.</b> Your PC's usage and temperatures with status lights, and it tells you if there's a bottleneck while you race.</li><li><b>Much lighter.</b> The installer goes from 148 to 51 MB.</li></ul>
-        <div class="med15"><figure><video id="video15" src="../img/gestos_1.5.mp4" poster="../img/gestos_1.5.jpg" muted loop playsinline controls preload="metadata" width="1280" height="720" aria-label="Video: the driver's gloved hand makes a rude gesture to the left and an angry one to the right"></video><figcaption>Both 1.5 gestures: the program's own animation over iRacing screenshots in an F4.</figcaption></figure><figure class="comb15"><img src="../img/combustible_vertical_en.jpg" alt="Vertical fuel overlay in three cases: enough fuel, tight and not enough" width="1660" height="772" loading="lazy"><figcaption>The new vertical fuel overlay: you'll make it, it's tight, or you won't (sample data).</figcaption></figure></div>
+        <ul><li><b>Le Mans Ultimate.</b> Box Box isn't just for iRacing any more. One button for each game, with the same overlays, the race engineer and separate records.</li><li><b>Virtual energy and battery.</b> In Le Mans Ultimate: how much is left, how much you use per lap and whether you'll make it to the end.</li><li><b>Delta bar.</b> Below the mirror in Le Mans Ultimate: green when you're beating your best lap, red when you're losing time.</li><li><b>Krilin overlay (Pro).</b> A complete style for races with cautions: heart rate, pit strategy, Pit Battle, cautions and restart. Designed by Jose Krilín.</li><li><b>iRacing VR, experimental.</b> The overlays inside your headset, with OpenXR or SteamVR and no other programs. Off by default, and not yet tested with every headset.</li><li><b>More stable.</b> Fixed the program closing after being open for a while, and engineer messages in qualifying.</li></ul>
+        <div class="med15"><figure><img src="../img/krilin_en.jpg" alt="Krilin overlay with its five yellow and black panels in an oval race" width="1660" height="934" loading="lazy"><figcaption>The Krilin overlay with sample data. The track is a drawing.</figcaption></figure></div>
       </div>
     </div></div>
   </section>
-  <script>
-  { /* el video solo corre cuando se ve */
-    const v = document.getElementById("video15");
-    if (!matchMedia("(prefers-reduced-motion:reduce)").matches)
-      new IntersectionObserver(([x]) => x.isIntersecting ? v.play().catch(() => {}) : v.pause(), {threshold: .4}).observe(v);
-  }
-  </script>
 
   <section class="notas" id="novedades" aria-labelledby="tit-notas">
     <div class="wrap"><div class="caja">
-      <div class="cab"><span class="etq">New</span><h2 id="tit-notas">What's new in version <span class="ver-web">1.5.0</span></h2><span class="fecha" id="fecha-notas"></span></div>
+      <div class="cab"><span class="etq">New</span><h2 id="tit-notas">What's new in version <span class="ver-web">1.7.0</span></h2><span class="fecha" id="fecha-notas"></span></div>
       <ul id="lista-notas"><li><b>PC Box:</b> your PC's status with lights and bottleneck warnings.</li><li><b>Vertical fuel overlay</b> and overlays that are easier to move.</li><li><b>Smarter engineer</b> on the formation lap, with rivals and crashes.</li><li><b>Optional mods:</b> engine sound, image, gestures and storm.</li><li><b>Setup folders</b> for each car and a new ranking.</li><li><b>Much lighter program</b> and several fixes.</li></ul>
       <a class="mas" id="enlace-notas" href="https://github.com/superkaly33-ui/boxboxsim/releases/latest" target="_blank" rel="noopener">See full notes on GitHub →</a>
     </div></div>
@@ -256,7 +249,7 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
     <div class="wrap">
       <div class="hero-txt">
         <div>
-          <h1>Box Box<span>Your pit wall for iRacing</span></h1>
+          <h1>Box Box<span>Your pit wall for iRacing and Le Mans Ultimate</span></h1>
         </div>
         <div>
           <p class="lead">Live telemetry, in-game overlays, a race engineer who talks to you on the radio and all your clean-lap records. All in one free Windows app.</p>
@@ -265,7 +258,7 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
             <a class="btn discord" href="https://discord.gg/ZvH73CzZ42">Join the Discord</a>
             <a class="btn equis enlace-x" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.5 22H3.4l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg>Follow us on X</a>
           </div>
-          <div class="datos"><span>Version <b class="ver-web">1.5.0</b></span><span><b>Windows</b> 10 and 11</span><span><b>6 languages</b></span></div>
+          <div class="datos"><span>Version <b class="ver-web">1.7.0</b></span><span><b>Windows</b> 10 and 11</span><span><b>6 languages</b></span></div>
         </div>
       </div>
       <div class="hud pantalla">
@@ -298,7 +291,7 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
     <div class="wrap">
       <div class="cab">
         <h2>Everything you need in a race</h2>
-        <p class="lead">It connects by itself when you open iRacing and gets to work without you touching anything.</p>
+        <p class="lead">It connects by itself when you open iRacing or Le Mans Ultimate and gets to work without you touching anything.</p>
       </div>
       <div class="grid" id="lista-funciones"></div>
     </div>
@@ -572,14 +565,14 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
       <div class="descarga">
         <div>
           <h2>Download it and hit the track</h2>
-          <p class="lead" style="margin-top:14px">One installer. Open it, pick your language and start iRacing: the app does the rest.</p>
+          <p class="lead" style="margin-top:14px">One installer. Open it, pick your language and start your game: the app does the rest.</p>
         </div>
         <div class="hud">
           <span class="tit">Download</span>
-          <a class="btn verde" id="boton-descarga" href="#descargar" style="width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg><span id="texto-descarga">Download Box Box <span class="ver-web">1.5.0</span></span></a>
+          <a class="btn verde" id="boton-descarga" href="#descargar" style="width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg><span id="texto-descarga">Download Box Box <span class="ver-web">1.7.0</span></span></a>
           <div class="req" style="margin-top:16px">
             <span><b>System:</b> Windows 10 or 11 (64-bit)</span>
-            <span><b>You need:</b> iRacing installed</span>
+            <span><b>You need:</b> iRacing or Le Mans Ultimate</span>
             <span><b>Price:</b> free</span>
           </div>
         </div>
@@ -588,7 +581,7 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
         <li><b>Download the installer</b>Click the green button above.</li>
         <li><b>Open it</b>If Windows shows a blue warning, click “More info” and then “Run anyway”.</li>
         <li><b>Pick language and theme</b>The setup assistant asks you the first time.</li>
-        <li><b>Open iRacing</b>The app connects by itself and starts recording your laps.</li>
+        <li><b>Open iRacing or Le Mans Ultimate</b>The app connects by itself and starts recording your laps.</li>
       </ol>
     </div>
   </section>
@@ -604,8 +597,8 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
 <footer>
   <div class="wrap">
     <div>
-      <b style="color:var(--ink)">Box Box</b> · Telemetry and Overlays for iRacing<br>
-      Independent software, not affiliated with iRacing.com Motorsport Simulations. iRacing is a trademark of its owner.<br>
+      <b style="color:var(--ink)">Box Box</b> · Telemetry and Overlays for iRacing and Le Mans Ultimate<br>
+      Independent software, not affiliated with iRacing.com Motorsport Simulations, Studio 397 or Motorsport Games. iRacing and Le Mans Ultimate are trademarks of their owners.<br>
       Contact and payments: <a class="correo" href="#">email me</a>
     </div>
     <div class="enl">
@@ -692,12 +685,13 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
   document.getElementById("galeria").innerHTML = overlays.map(([n, img, pro, d]) =>
     '<article class="ov' + (pro ? ' pro' : '') + '"><div class="vis"><img src="../img/' + img + '" alt="Overlay ' + n + '" loading="lazy"></div><h4>' + n + '<em>' + (pro ? 'PRO' : 'FREE') + '</em></h4><p>' + d + '</p></article>').join("");
 
-  const pro = ["Radar of the cars around you", "Delta trace against your best lap", "Sector times", "Projected lap", "Track map with every car", "Lap analyser", "Gran Turismo style (GT-like HUD)", "Chat keyboard with translator", "All Red, Fantasy and Fade themes"];
+  const pro = ["Radar of the cars around you", "Delta trace against your best lap", "Sector times", "Projected lap", "Track map with every car", "Lap analyser", "Gran Turismo style (GT-like HUD)", "Krilin overlay for races with cautions", "Chat keyboard with translator", "All Red, Fantasy and Fade themes"];
   document.getElementById("lista-pro").innerHTML = pro.map(x => "<li>" + x + "</li>").join("");
 
   const faq = [
     ["Is it free?", "Yes. The full app is free with no ads. Only the advanced tools marked Pro need a key."],
-    ["Is it safe to use with iRacing?", "The app only reads the telemetry iRacing provides to external programs, the same data other overlay apps use. It doesn't touch the game files, except the graphics settings when you choose to save them with iRacing closed, and it always keeps a backup so you can go back."],
+    ["Is it safe to use with iRacing?", "The app only reads the telemetry iRacing provides to external programs, the same data other overlay apps use. It doesn't touch the game files, except the graphics settings when you choose to save them with iRacing closed, and it always keeps a backup so you can go back. The exception is iRacing VR with OpenXR, which is off by default: if you turn it on, a Box Box component loads inside the game to draw the overlays in your headset. It's experimental."],
+    ["Does it work with Le Mans Ultimate?", "Yes, from version 1.7. Turn on “Enable Plugins” in Settings → Gameplay, restart the game and run it windowed or borderless. There's no plugin to install. Licences, iRating, chat and setups are iRacing only."],
     ["Windows shows a warning when I open it. What do I do?", "That's normal for new programs that don't come from a big company. Click “More info” and then “Run anyway”."],
     ["How do I get the Pro licence?", "Join the Discord and ask for it. There's a free 2-day trial. The key is tied to your PC and unlocks every Pro feature at once."],
     ["Where are my lap times saved?", "On your own computer. You can export and import them, and the app makes automatic backups."],
