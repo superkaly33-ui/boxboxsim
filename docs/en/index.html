@@ -218,6 +218,16 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
 .vid .play svg{width:28px;height:28px;margin-left:4px;fill:#fff}
 .vid .marco:hover .play,.vid .marco:focus-visible .play{background:var(--ac)}
 .vid .pie{text-align:center;color:var(--dim);font-size:15px}.vid .pie b{color:var(--ink);display:block}
+/* lo proximo: Box Box 1.9 */
+.v19 .fig{margin:18px 0 0}.v19 .fig img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.v19 h3{margin:26px 0 6px;font-size:20px}
+.v19 .colores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:16px}
+.v19 .colores>div{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.v19 h4{margin:0 0 8px;font-size:15px}
+.v19 .colores ul{display:grid;grid-template-columns:1fr;gap:7px;margin:0;padding:0;list-style:none}
+.v19 .colores li{margin:0;display:grid;grid-template-columns:16px 1fr;gap:10px;align-items:start}
+.v19 .colores i{width:14px;height:14px;border-radius:4px;margin-top:4px}.v19 .colores .r i{border-radius:50%}
+.v19 .aparte{font-size:13.5px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -234,6 +244,25 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
 </header>
 
 <main id="inicio">
+  <section class="notas prox v19" id="v19" aria-labelledby="tit-v19">
+    <div class="wrap"><div class="caja">
+      <div class="cab"><span class="etq">Coming soon</span><h2 id="tit-v19">Box Box 1.9</h2></div>
+      <p>Here's what's coming in the next version. You can't download it yet. When it's out, Box Box will let you know and update from the program itself.</p>
+      <h3>The track in colour, inside the game (Pro)</h3>
+      <p>The new Colour map paints each part of the track based on your last lap, and each car based on its incidents. It works on ovals and road courses. Your own circle can show your photo, your logo or your team’s.</p>
+      <figure class="fig"><img src="../img/mapa_colores_en.jpg" alt="Box Box Colour map and Radar Spotter on top of a touring car race" width="1680" height="944"><figcaption>Picture from a real race. The map and the radar show sample data.</figcaption></figure>
+      <div class="colores"><div><h4>The track</h4><ul class=""><li><i style="background:#ef4444"></i><span><b>Red:</b> slower than on your previous lap.</span></li><li><i style="background:#22c55e"></i><span><b>Green:</b> the same or better than your previous lap.</span></li><li><i style="background:#3b82f6"></i><span><b>Blue:</b> your best time in that zone.</span></li><li><i style="background:#6b7f99"></i><span><b>Grey:</b> no time yet.</span></li></ul></div><div><h4>The cars</h4><ul class="r"><li><i style="background:#facc15"></i><span><b>Yellow, or your photo:</b> that’s you.</span></li><li><i style="background:#2563eb"></i><span><b>Blue:</b> 0 incidents.</span></li><li><i style="background:#15803d"></i><span><b>Green:</b> 1 to 3 incidents.</span></li><li><i style="background:#dc2626"></i><span><b>Red:</b> 4 or more. Watch out for that one.</span></li></ul><p class="aparte">In official races iRacing doesn’t share other drivers’ incidents: Box Box counts the off-tracks and crashes it sees.</p></div><div><h4>The Radar Spotter</h4><ul class=""><li><i style="background:#f2b72b"></i><span><b>Yellow:</b> your car, in the centre.</span></li><li><i style="background:#ef4444"></i><span><b>Red:</b> there’s a car alongside. The ring lights up on that side.</span></li><li><i style="background:#3b82f6"></i><span><b>Other colours:</b> cars close ahead or behind, in their class colour.</span></li></ul><p class="aparte">If a car is closing in very fast, it gets a flashing red outline.</p></div></div>
+      <h3>Team races (Pro)</h3>
+      <p>Share a link and your team follows your race live on a phone or PC, with nothing to install.</p>
+      <figure class="fig"><img src="../img/carreras_equipo_en.jpg" alt="Team races page with map, standings, fuel, stints and team chat" width="1920" height="1080" loading="lazy"><figcaption>The Team races page, with sample drivers and data.</figcaption></figure>
+      <ul><li><b>Everything in view.</b> Standings, colour map, sector times, and the gear, speed and pedals of whoever is driving.</li><li><b>Pit stops.</b> Where you’d rejoin if you pit now, and between which cars.</li><li><b>Fuel or energy.</b> How much is left, for how many laps, and whether it reaches the finish.</li><li><b>Stints.</b> Who has driven and from which lap.</li><li><b>Private team chat.</b> A separate link, just for your team.</li><li><b>Big screen.</b> For a second monitor or the TV.</li></ul>
+      <h3>A smarter race engineer</h3>
+      <ul><li><b>Strategy (Pro).</b> Ask “what strategy do you recommend?” and she tells you whether to stop, when, how much to add and where you’d rejoin.</li><li><b>Damage in iRacing.</b> If you take a hit and the steering ends up bent, she notices and tells you.</li><li><b>Incidents.</b> At 3 incidents she tells you to be more careful.</li><li><b>Understands you better.</b> She gets more everyday phrases, and learns new ones.</li></ul>
+      <h3>And more</h3>
+      <ul><li><b>Streamer mode (Pro).</b> Five OBS designs with chat, camera, fuel and race data.</li><li><b>Points betting on Twitch (Pro).</b> Your viewers play with points, never money, and a bot runs it all in your chat.</li><li><b>Smoother.</b> Maps, radar and logo move at up to 120 frames per second, depending on your monitor. And the stutter when crossing the line is gone.</li><li><b>Still optimising.</b> More performance improvements and more for the engineer are on the way.</li></ul>
+    </div></div>
+  </section>
+
   <section class="notas" id="ovalos" aria-labelledby="tit-ovalos">
     <div class="wrap"><div class="caja">
       <div class="cab"><span class="etq">Out now · 1.7.7</span><h2 id="tit-ovalos">What's new for ovals</h2></div>
