@@ -219,6 +219,11 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
 .vid .marco:hover .play,.vid .marco:focus-visible .play{background:var(--ac)}
 .vid .pie{text-align:center;color:var(--dim);font-size:15px}.vid .pie b{color:var(--ink);display:block}
 .vid.ancho{margin:18px 0 6px;max-width:none}.vid.ancho .marco{aspect-ratio:16/9;border-radius:14px}
+#nascar{scroll-margin-top:150px}
+.nas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin-top:16px}
+.nas figure{margin:0;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.nas video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.nas figcaption{margin:0;padding:12px 14px 14px;font-size:15px;text-align:left;color:var(--dim)}.nas figcaption b{display:block;color:var(--ink);font-size:16.5px;margin-bottom:3px}
 /* lo proximo: Box Box 1.9 */
 .v19 .fig{margin:18px 0 0}.v19 .fig img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
 .v19 h3{margin:26px 0 6px;font-size:20px}
@@ -248,8 +253,11 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
   <section class="notas prox v19" id="v19" aria-labelledby="tit-v19">
     <div class="wrap"><div class="caja">
       <div class="cab"><span class="etq">Out now</span><h2 id="tit-v19">Box Box 1.9.2</h2><span class="cuenta">31 December</span></div>
-      <p>Version 1.9.2 is out, with <a href="#novedades">three new overlays for NASCAR</a> and everything from 1.9. If you already have Box Box, it lets you know and updates from the program itself. If not, <a href="#descargar">download it for free</a>.</p>
+      <p>Version 1.9.2 is out, with <a href="#nascar">three new overlays for NASCAR</a> and everything from 1.9. If you already have Box Box, it lets you know and updates from the program itself. If not, <a href="#descargar">download it for free</a>.</p>
       <div class="vid ancho"><button class="marco" type="button" data-yt="yvlPbDwHXyQ" data-t="Box Box 1.9" aria-label="Play video: Box Box 1.9 in 3 minutes"><img src="../img/video_19.jpg" alt="" width="1280" height="720"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8Z"/></svg></span></button><div class="pie"><b>Box Box 1.9 in 3 minutes</b>Real races, the engineer talking and the program from the inside (in Spanish). It loads from YouTube when you press play.</div></div>
+      <h3 id="nascar">New in 1.9.2: three overlays for NASCAR (Pro)</h3>
+      <div class="nas"><figure><video muted loop playsinline preload="none" poster="../img/nascar_luces.jpg" src="../img/nascar_luces.mp4" width="960" height="540" aria-label="Animation: the two light panels at the sides, SC in yellow and then a green 1"></video><figcaption><b>Flag lights</b>"SC" blinking in yellow behind the pace car and a green "1" with one lap to go. They disappear at the restart.</figcaption></figure><figure><video muted loop playsinline preload="none" poster="../img/nascar_pegados.jpg" src="../img/nascar_pegados.mp4" width="960" height="540" aria-label="Animation: your car seen from above with other cars getting closer"></video><figcaption><b>Close cars</b>Your car in the centre and the ones right ahead, behind and alongside, moving as they get closer.</figcaption></figure><figure><video muted loop playsinline preload="none" poster="../img/nascar_gasolina_en.jpg" src="../img/nascar_gasolina_en.mp4" width="960" height="540" aria-label="Animation: the calculator goes down lap by lap and fills up at the pit stop"></video><figcaption><b>NASCAR fuel</b>What you have, the laps you have left and how much to add. Red if you won't make the finish, green if you will.</figcaption></figure></div>
+      <p class="aparte">The overlays just as they move in the program, with sample data, over a real race. You'll find them in Overlays, in the NASCAR folder.</p>
       <h3>The track in colour, inside the game (Pro)</h3>
       <p>The new Colour map paints each part of the track based on your last lap, and each car based on its incidents. It works on ovals and road courses. Your own circle can show your photo, your logo or your team’s.</p>
       <figure class="fig"><img src="../img/mapa_colores_en.jpg" alt="Box Box Colour map and Radar Spotter on top of a touring car race" width="1680" height="944"><figcaption>Picture from a real race. The map and the radar show sample data.</figcaption></figure>
@@ -266,6 +274,15 @@ footer .enl{display:flex;gap:10px;flex-wrap:wrap}
       <ul><li><b>New home page.</b> Your activity through the year and more about your last race: top speed, pit stops, overtakes and accidents.</li><li><b>New start-up.</b> The Box Box robot, loading while the program opens.</li><li><b>Smoother.</b> Maps, radar and logo move at up to 120 frames per second, depending on your monitor. And the stutter when crossing the line is gone.</li><li><b>Still optimising.</b> More performance improvements and more for the engineer are on the way.</li></ul>
     </div></div>
   </section>
+  <script>
+  /* las animaciones de NASCAR: solo se cargan y se mueven cuando se ven */
+  (() => {
+    const v = [...document.querySelectorAll(".nas video")], quieto = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    if (quieto || !("IntersectionObserver" in window)) { v.forEach(x => x.controls = true); return; }
+    const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.play().catch(() => { e.target.controls = true; }); else e.target.pause(); }), {threshold: .35});
+    v.forEach(x => o.observe(x));
+  })();
+  </script>
 
   <section class="notas" id="ovalos" aria-labelledby="tit-ovalos">
     <div class="wrap"><div class="caja">
